@@ -136,6 +136,7 @@ must match `unlockAt` in that seminar's `config.js`:
 | 8 | 02.11.2026 13:00–14:20 | 14:20 | 8 | 08 | 2026-11-02 | 11:20 |
 | 9 | 09.11.2026 13:00–14:20 | 14:20 | 9 | 09 | 2026-11-09 | 11:20 |
 | 10 | 16.11.2026 13:00–14:20 | 14:20 | 10 | 10 | 2026-11-16 | 11:20 |
+| 11 | 23.11.2026 13:00–14:20 | 14:20 | 11 | 11 | 2026-11-23 | 11:20 |
 
 Moscow time is UTC+3 all year. On the Mac, `build_lock.py N` writes the key to
 `Deploy/locked-seminars/release/NN/release.json`. With the seminar 3 files still in

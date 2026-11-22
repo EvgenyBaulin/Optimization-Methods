@@ -945,10 +945,10 @@ Object.assign(window.SEM.content, /*JSON-BEGIN*/{
    {
     "n": 11,
     "dir": "11",
-    "available": false,
+    "available": true,
     "title": {
-     "en": "Dynamic Programming and Packing Problems",
-     "ru": "Динамическое программирование и задачи упаковки"
+     "en": "Assignment, Covering and Puzzles as Integer Programs",
+     "ru": "Назначения, покрытия и головоломки как целочисленные задачи"
     }
    },
    {

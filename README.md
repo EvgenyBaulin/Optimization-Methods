@@ -37,7 +37,7 @@ The site is published from my Mac by `Deploy/publish.py`, which sends the server
 8. Constrained Optimality and Discrete Modelling
 9. Linear Programming as the Foundation of Integer Optimization
 10. Knapsack and Linear Programming in Practice
-11. Dynamic Programming and Packing Problems
+11. Assignment, Covering and Puzzles as Integer Programs
 12. Network Problems and Transportation Optimization
 13. Constraint Programming, SAT and CP-SAT
 14. Routing, Local Search and Metaheuristics

@@ -32,3 +32,6 @@ __pycache__/
 Seminars/Evgeny Baulin/theory/*/content/teacher.json
 Deploy/locked-seminars/release/
 Seminars/Evgeny Baulin/web/*/release.json
+# Seminar 12 answers stay off GitHub until its class is over (30.11.2026, 14:20 MSK); delete these three lines then.
+Seminars/Evgeny Baulin/theory/12. Paths, Flows and Assignments on Graphs/
+Seminars/Evgeny Baulin/checks/12. Paths, Flows and Assignments on Graphs.ipynb

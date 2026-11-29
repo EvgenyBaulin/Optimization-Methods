@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="250.944pt" height="191.808pt" viewBox="0 0 250.944 191.808" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 191.808 
+L 250.944 191.808 
+L 250.944 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 36.768 36.768 
+L 214.176 36.768 
+" clip-path="url(#pc21e9418a7)" style="fill: none; stroke: #c62828; stroke-opacity: 0.85; stroke-width: 4.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 36.768 36.768 
+L 214.176 155.04 
+" clip-path="url(#pc21e9418a7)" style="fill: none; stroke: #c62828; stroke-opacity: 0.85; stroke-width: 2.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 36.768 95.904 
+L 214.176 36.768 
+" clip-path="url(#pc21e9418a7)" style="fill: none; stroke: #c62828; stroke-opacity: 0.85; stroke-width: 4.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 36.768 95.904 
+L 214.176 95.904 
+" clip-path="url(#pc21e9418a7)" style="fill: none; stroke: #c62828; stroke-opacity: 0.85; stroke-width: 3.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 36.768 155.04 
+L 214.176 155.04 
+" clip-path="url(#pc21e9418a7)" style="fill: none; stroke: #c62828; stroke-opacity: 0.85; stroke-width: 5.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 19.0272 49.77792 
+L 54.5088 49.77792 
+L 54.5088 23.75808 
+L 19.0272 23.75808 
+z
+" clip-path="url(#pc21e9418a7)" style="fill: #c9d6ea; stroke: #102d69; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 19.0272 108.91392 
+L 54.5088 108.91392 
+L 54.5088 82.89408 
+L 19.0272 82.89408 
+z
+" clip-path="url(#pc21e9418a7)" style="fill: #c9d6ea; stroke: #102d69; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 19.0272 168.04992 
+L 54.5088 168.04992 
+L 54.5088 142.03008 
+L 19.0272 142.03008 
+z
+" clip-path="url(#pc21e9418a7)" style="fill: #c9d6ea; stroke: #102d69; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 214.176 50.96064 
+C 217.939932 50.96064 221.55021 49.465214 224.211712 46.803712 
+C 226.873214 44.14221 228.36864 40.531932 228.36864 36.768 
+C 228.36864 33.004068 226.873214 29.39379 224.211712 26.732288 
+C 221.55021 24.070786 217.939932 22.57536 214.176 22.57536 
+C 210.412068 22.57536 206.80179 24.070786 204.140288 26.732288 
+C 201.478786 29.39379 199.98336 33.004068 199.98336 36.768 
+C 199.98336 40.531932 201.478786 44.14221 204.140288 46.803712 
+C 206.80179 49.465214 210.412068 50.96064 214.176 50.96064 
+z
+" clip-path="url(#pc21e9418a7)" style="fill: #ffffff; stroke: #102d69; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 214.176 110.09664 
+C 217.939932 110.09664 221.55021 108.601214 224.211712 105.939712 
+C 226.873214 103.27821 228.36864 99.667932 228.36864 95.904 
+C 228.36864 92.140068 226.873214 88.52979 224.211712 85.868288 
+C 221.55021 83.206786 217.939932 81.71136 214.176 81.71136 
+C 210.412068 81.71136 206.80179 83.206786 204.140288 85.868288 
+C 201.478786 88.52979 199.98336 92.140068 199.98336 95.904 
+C 199.98336 99.667932 201.478786 103.27821 204.140288 105.939712 
+C 206.80179 108.601214 210.412068 110.09664 214.176 110.09664 
+z
+" clip-path="url(#pc21e9418a7)" style="fill: #ffffff; stroke: #102d69; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 214.176 169.23264 
+C 217.939932 169.23264 221.55021 167.737214 224.211712 165.075712 
+C 226.873214 162.41421 228.36864 158.803932 228.36864 155.04 
+C 228.36864 151.276068 226.873214 147.66579 224.211712 145.004288 
+C 221.55021 142.342786 217.939932 140.84736 214.176 140.84736 
+C 210.412068 140.84736 206.80179 142.342786 204.140288 145.004288 
+C 201.478786 147.66579 199.98336 151.276068 199.98336 155.04 
+C 199.98336 158.803932 201.478786 162.41421 204.140288 165.075712 
+C 206.80179 167.737214 210.412068 169.23264 214.176 169.23264 
+z
+" clip-path="url(#pc21e9418a7)" style="fill: #ffffff; stroke: #102d69; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_8">
+     <path d="M 73.04776 43.588 
+L 78.54776 43.588 
+Q 79.86776 43.588 79.86776 42.268 
+L 79.86776 31.268 
+Q 79.86776 29.948 78.54776 29.948 
+L 73.04776 29.948 
+Q 71.72776 29.948 71.72776 31.268 
+L 71.72776 42.268 
+Q 71.72776 43.588 73.04776 43.588 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- $4$ -->
+    <g style="fill: #c62828" transform="translate(73.04776 39.518)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-size: 11px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #c62828">4</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <g id="patch_9">
+     <path d="M 73.04776 69.60784 
+L 78.54776 69.60784 
+Q 79.86776 69.60784 79.86776 68.28784 
+L 79.86776 57.28784 
+Q 79.86776 55.96784 78.54776 55.96784 
+L 73.04776 55.96784 
+Q 71.72776 55.96784 71.72776 57.28784 
+L 71.72776 68.28784 
+Q 71.72776 69.60784 73.04776 69.60784 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- $2$ -->
+    <g style="fill: #c62828" transform="translate(73.04776 65.53784)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-size: 11px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #c62828">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <g id="patch_10">
+     <path d="M 73.04776 89.71408 
+L 78.54776 89.71408 
+Q 79.86776 89.71408 79.86776 88.39408 
+L 79.86776 77.39408 
+Q 79.86776 76.07408 78.54776 76.07408 
+L 73.04776 76.07408 
+Q 71.72776 76.07408 71.72776 77.39408 
+L 71.72776 88.39408 
+Q 71.72776 89.71408 73.04776 89.71408 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- $4$ -->
+    <g style="fill: #c62828" transform="translate(73.04776 85.64408)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-size: 11px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #c62828">4</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <g id="patch_11">
+     <path d="M 73.04776 102.724 
+L 78.54776 102.724 
+Q 79.86776 102.724 79.86776 101.404 
+L 79.86776 90.404 
+Q 79.86776 89.084 78.54776 89.084 
+L 73.04776 89.084 
+Q 71.72776 89.084 71.72776 90.404 
+L 71.72776 101.404 
+Q 71.72776 102.724 73.04776 102.724 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- $3$ -->
+    <g style="fill: #c62828" transform="translate(73.04776 98.654)">
+     <text>
+      <tspan x="0" y="-0.5625" style="font-size: 11px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #c62828">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <g id="patch_12">
+     <path d="M 73.04776 161.86 
+L 78.54776 161.86 
+Q 79.86776 161.86 79.86776 160.54 
+L 79.86776 149.54 
+Q 79.86776 148.22 78.54776 148.22 
+L 73.04776 148.22 
+Q 71.72776 148.22 71.72776 149.54 
+L 71.72776 160.54 
+Q 71.72776 161.86 73.04776 161.86 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- $5$ -->
+    <g style="fill: #c62828" transform="translate(73.04776 157.79)">
+     <text>
+      <tspan x="0" y="-0.4375" style="font-size: 11px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #c62828">5</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- $6$ -->
+    <g style="fill: #102d69" transform="translate(33.518 40.018)">
+     <text>
+      <tspan x="0" y="-0.109375" style="font-size: 13px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #102d69">6</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- $7$ -->
+    <g style="fill: #102d69" transform="translate(33.518 99.154)">
+     <text>
+      <tspan x="0" y="-0.390625" style="font-size: 13px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #102d69">7</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- $5$ -->
+    <g style="fill: #102d69" transform="translate(33.518 158.29)">
+     <text>
+      <tspan x="0" y="-0.0625" style="font-size: 13px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #102d69">5</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- $8$ -->
+    <g style="fill: #102d69" transform="translate(210.926 40.018)">
+     <text>
+      <tspan x="0" y="-0.21875" style="font-size: 13px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #102d69">8</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- $3$ -->
+    <g style="fill: #102d69" transform="translate(210.926 99.154)">
+     <text>
+      <tspan x="0" y="-0.21875" style="font-size: 13px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #102d69">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- $7$ -->
+    <g style="fill: #102d69" transform="translate(210.926 158.29)">
+     <text>
+      <tspan x="0" y="-0.390625" style="font-size: 13px; font-family: 'STIXGeneral', 'STIX Two Text', 'Times New Roman', Times, serif; fill: #102d69">7</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc21e9418a7">
+   <rect x="7.2" y="7.2" width="236.544" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -954,10 +954,10 @@ Object.assign(window.SEM.content, /*JSON-BEGIN*/{
    {
     "n": 12,
     "dir": "12",
-    "available": false,
+    "available": true,
     "title": {
-     "en": "Network Problems and Transportation Optimization",
-     "ru": "Сетевые задачи и транспортная оптимизация"
+     "en": "Paths, Flows and Assignments on Graphs",
+     "ru": "Пути, потоки и назначения на графах"
     }
    },
    {

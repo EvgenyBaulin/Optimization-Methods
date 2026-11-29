@@ -1,0 +1,964 @@
+{
+ "id": "seminar-11",
+ "data": {
+  "A2": {
+   "lp": 11.5,
+   "x": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "ip": 12,
+   "set": [
+    1,
+    3,
+    5
+   ],
+   "e": {
+    "lp": 13,
+    "ip": 13
+   }
+  },
+  "A3": {
+   "greedy": 22,
+   "greedySet": [
+    2,
+    5,
+    1
+   ],
+   "ip": 16,
+   "set": [
+    1,
+    5
+   ],
+   "e": {
+    "greedy": 25,
+    "ip": 19
+   }
+  },
+  "B2": {
+   "vars": 729,
+   "eqs": 324,
+   "peers": 20,
+   "zeros": 28,
+   "e": {
+    "vars": 4096,
+    "eqs": 1024,
+    "peers": 39,
+    "zeros": 54
+   }
+  },
+  "B3": {
+   "M": 9,
+   "pairs": 810,
+   "rows": 1620,
+   "z": 810,
+   "e": {
+    "M": 4,
+    "pairs": 56,
+    "rows": 112,
+    "z": 56
+   }
+  },
+  "C2": {
+   "vars": 49,
+   "eq": 21,
+   "pairs": 72,
+   "blocks": 36,
+   "e": {
+    "vars": 64,
+    "eq": 24,
+    "pairs": 98,
+    "blocks": 49
+   }
+  },
+  "C3": {
+   "perm": 120,
+   "apart": 14,
+   "e": {
+    "perm": 720,
+    "apart": 90
+   }
+  },
+  "answers": {
+   "A2": {
+    "lp": {
+     "type": "number",
+     "value": 11.5,
+     "tol": 0.0005
+    },
+    "ip": {
+     "type": "number",
+     "value": 12,
+     "tol": 0.0005
+    }
+   },
+   "A3": {
+    "greedy": {
+     "type": "number",
+     "value": 22,
+     "tol": 0.0005
+    },
+    "ip": {
+     "type": "number",
+     "value": 16,
+     "tol": 0.0005
+    }
+   },
+   "B2": {
+    "vars": {
+     "type": "number",
+     "value": 729,
+     "tol": 0.0005
+    },
+    "eqs": {
+     "type": "number",
+     "value": 324,
+     "tol": 0.0005
+    },
+    "zeros": {
+     "type": "number",
+     "value": 28,
+     "tol": 0.0005
+    }
+   },
+   "B3": {
+    "M": {
+     "type": "number",
+     "value": 9,
+     "tol": 0.0005
+    },
+    "pairs": {
+     "type": "number",
+     "value": 810,
+     "tol": 0.00049383
+    },
+    "rows": {
+     "type": "number",
+     "value": 1620,
+     "tol": 0.00024691
+    }
+   },
+   "C2": {
+    "vars": {
+     "type": "number",
+     "value": 49,
+     "tol": 0.0005
+    },
+    "eq": {
+     "type": "number",
+     "value": 21,
+     "tol": 0.0005
+    },
+    "pairs": {
+     "type": "number",
+     "value": 72,
+     "tol": 0.0005
+    },
+    "blocks": {
+     "type": "number",
+     "value": 36,
+     "tol": 0.0005
+    }
+   },
+   "C3": {
+    "perm": {
+     "type": "number",
+     "value": 120,
+     "tol": 0.0005
+    },
+    "apart": {
+     "type": "number",
+     "value": 14,
+     "tol": 0.0005
+    }
+   }
+  },
+  "exit": {
+   "vars": 216,
+   "eqs": 144
+  }
+ },
+ "content": {
+  "main": {
+   "blocks": {
+    "F": {
+     "summary": {
+      "title": {
+       "en": "Three takeaways",
+       "ru": "Три главных вывода"
+      },
+      "items": [
+       {
+        "en": "Some integer programs are easy by structure: the assignment matrix is totally unimodular and its relaxation is integral. Covering is not, and greedy rules are only heuristics; a dual solution or an exact search proves optimality.",
+        "ru": "Некоторые целочисленные задачи легки по устройству: матрица назначений вполне унимодулярна, и релаксация целая. Покрытие не таково, а жадные правила — лишь эвристики; оптимальность доказывает двойственное решение или точный перебор."
+       },
+       {
+        "en": "A puzzle is a feasibility model: one binary per choice, an equation for every «exactly one», an inequality for every conflict. One binary per value beats one integer with big $M$: the rows are short and the relaxation is strong.",
+        "ru": "Головоломка — модель допустимости: двоичная переменная на каждый выбор, уравнение на каждое «ровно одно», неравенство на каждый конфликт. Двоичная на каждое значение лучше одного целого с большим $M$: строки короткие, а релаксация сильная."
+       },
+       {
+        "en": "A solver propagates, branches where the choice is smallest and proves uniqueness only when asked: cut off the solution found and solve again.",
+        "ru": "Солвер распространяет, ветвится там, где выбор меньше всего, и доказывает единственность, только если его попросить: отрежьте найденное решение и решите снова."
+       }
+      ]
+     },
+     "exit": {
+      "items": [
+       {
+        "answer": {
+         "en": "$n^3={{exit.vars}}$ binaries and $4n^2={{exit.eqs}}$ equations: one digit per cell and each digit once per row, column and box.",
+         "ru": "$n^3={{exit.vars}}$ двоичных переменных и $4n^2={{exit.eqs}}$ уравнений: одна цифра в клетке и каждая цифра по разу в строке, столбце и квадрате."
+        }
+       },
+       {
+        "answer": {
+         "en": "No. The relaxation may have fractional points even when the puzzle has a solution; only an integer solver, or an infeasible relaxation, settles the question.",
+         "ru": "Нет. У релаксации могут быть дробные точки и тогда, когда у головоломки есть решение; ответ даёт только целочисленный солвер или недопустимость самой релаксации."
+        }
+       },
+       {
+        "answer": {
+         "en": "The assignment matrix is the incidence matrix of a bipartite graph, which is totally unimodular, so every vertex is integral. A covering matrix can contain an odd cycle, and then a vertex of halves appears.",
+         "ru": "Матрица назначений — матрица инцидентности двудольного графа, она вполне унимодулярна, и все вершины целые. Матрица покрытия может содержать нечётный цикл, и тогда появляется вершина из половин."
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "problems": {
+   "A2": {
+    "hints": [
+     {
+      "en": "Try $x_i=\\tfrac{1}{2}$ for all corners and check every row; then look for a cheaper fractional point and a dual bound.",
+      "ru": "Попробуйте $x_i=\\tfrac{1}{2}$ во всех углах и проверьте каждую строку; затем ищите более дешёвую дробную точку и двойственную оценку."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "The model is $\\min\\sum_iw_ix_i$ subject to $x_i+x_{i+1}\\ge1$ around the ring, $x\\in\\{0,1\\}^5$. Every corner at one half satisfies each row with equality and costs half the total, ${{A2.lp}}$.",
+       "ru": "Модель: $\\min\\sum_iw_ix_i$ при $x_i+x_{i+1}\\ge1$ по кольцу, $x\\in\\{0,1\\}^5$. Все углы по половине выполняют каждую строку как равенство и стоят половину суммы, ${{A2.lp}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "No cheaper fractional point exists: a dual solution with suitable weights on the rows gives the bound ${{A2.lp}}$ exactly. So the LP value is ${{A2.lp}}$ at $x={{A2.x}}$.",
+       "ru": "Более дешёвой дробной точки нет: двойственное решение с подходящими весами строк даёт оценку ровно ${{A2.lp}}$. Значит, значение ЛП равно ${{A2.lp}}$ в $x={{A2.x}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "An integer cover of an odd ring needs at least three cameras. The cheapest is corners ${{A2.set}}$ with cost ${{A2.ip}}$, above the LP value.",
+       "ru": "Целому покрытию нечётного кольца нужны три камеры. Самое дешёвое — углы ${{A2.set}}$ стоимостью ${{A2.ip}}$, выше значения ЛП."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "LP value ${{A2.lp}}$ with all halves, optimum ${{A2.ip}}$ with corners ${{A2.set}}$.",
+     "ru": "Значение ЛП ${{A2.lp}}$ при всех половинах, оптимум ${{A2.ip}}$ с углами ${{A2.set}}$."
+    },
+    "erratumAnswer": {
+     "en": "With the fifth camera at ${{A2.err.w}}$ the halves cost ${{A2.e.lp}}$ and the optimum is ${{A2.e.ip}}$: the gap closes.",
+     "ru": "Если пятая камера стоит ${{A2.err.w}}$, половины стоят ${{A2.e.lp}}$, а оптимум ${{A2.e.ip}}$: разрыв исчезает."
+    },
+    "review": {
+     "en": "An odd cycle is the smallest place where the covering matrix stops being totally unimodular, and the halves appear right there.",
+     "ru": "Нечётный цикл — самое маленькое место, где матрица покрытия перестаёт быть вполне унимодулярной, и половины появляются именно там."
+    },
+    "mistakes": [],
+    "figure": {
+     "src": "fig_a2",
+     "alt": {
+      "en": "The ring of five corners with their costs: the halves of the relaxation and the three cameras of the optimum.",
+      "ru": "Кольцо из пяти углов со стоимостями: половины релаксации и три камеры оптимума."
+     },
+     "caption": {
+      "en": "The ring of five corners with their costs: the halves of the relaxation and the three cameras of the optimum.",
+      "ru": "Кольцо из пяти углов со стоимостями: половины релаксации и три камеры оптимума."
+     }
+    }
+   },
+   "A3": {
+    "hints": [
+     {
+      "en": "Look for a district that only one site covers: that station is in every cover.",
+      "ru": "Найдите район, который прикрывает только одна площадка: эта часть входит в любое покрытие."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "The greedy rule first takes the site that covers three districts at the lowest price per district, then the one that covers two of the remaining ones, and only then the expensive site for the last district: sites ${{A3.greedySet}}$, cost ${{A3.greedy}}$.",
+       "ru": "Жадное правило сначала берёт площадку, прикрывающую три района по самой низкой цене за район, затем ту, что прикрывает два из оставшихся, и лишь потом дорогую площадку ради последнего района: площадки ${{A3.greedySet}}$, стоимость ${{A3.greedy}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "The model is $\\min\\sum_jc_jx_j$ subject to $\\sum_{j:\\,i\\in S_j}x_j\\ge1$ for every district $i$, $x\\in\\{0,1\\}^5$. One district lies only in $S_1$, so $x_1=1$ in every cover; the remaining districts are covered by a single further site.",
+       "ru": "Модель: $\\min\\sum_jc_jx_j$ при $\\sum_{j:\\,i\\in S_j}x_j\\ge1$ для каждого района $i$, $x\\in\\{0,1\\}^5$. Один район лежит только в $S_1$, поэтому $x_1=1$ в любом покрытии; оставшиеся районы прикрывает одна площадка."
+      }
+     },
+     {
+      "text": {
+       "en": "The cheapest cover is ${{A3.set}}$ with cost ${{A3.ip}}$. The greedy choice of the first station was the cheapest per district and still not part of the optimum.",
+       "ru": "Самое дешёвое покрытие — ${{A3.set}}$ стоимостью ${{A3.ip}}$. Первая жадная часть была самой дешёвой в расчёте на район и всё равно не вошла в оптимум."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "Greedy ${{A3.greedy}}$ with sites ${{A3.greedySet}}$, optimum ${{A3.ip}}$ with sites ${{A3.set}}$.",
+     "ru": "Жадное правило ${{A3.greedy}}$ с площадками ${{A3.greedySet}}$, оптимум ${{A3.ip}}$ с площадками ${{A3.set}}$."
+    },
+    "erratumAnswer": {
+     "en": "With $c_1={{A3.err.c}}$ the greedy cover costs ${{A3.e.greedy}}$ and the optimum ${{A3.e.ip}}$.",
+     "ru": "При $c_1={{A3.err.c}}$ жадное покрытие стоит ${{A3.e.greedy}}$, а оптимум ${{A3.e.ip}}$."
+    },
+    "review": {
+     "en": "Greedy covering is a heuristic with a guarantee that grows like the logarithm of the largest set. A forced variable, found by looking at one row, is the kind of reasoning a solver does in presolve.",
+     "ru": "Жадное покрытие — эвристика с гарантией, растущей как логарифм размера наибольшего множества. Вынужденная переменная, найденная по одной строке, — то рассуждение, которое солвер делает на предобработке."
+    },
+    "mistakes": []
+   },
+   "B2": {
+    "hints": [
+     {
+      "en": "The other digits of the same cell, and the same digit in every cell that shares a row, a column or a box with $(r,c)$.",
+      "ru": "Другие цифры той же клетки и та же цифра в каждой клетке, что делит с $(r,c)$ строку, столбец или квадрат."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "Variables: $n^3={{B2.vars}}$. Equations: $n^2$ in each of the four families, $4n^2={{B2.eqs}}$.",
+       "ru": "Переменных $n^3={{B2.vars}}$. Уравнений по $n^2$ в каждом из четырёх семейств, $4n^2={{B2.eqs}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "The cell equation forces the other $n-1$ digits of the cell to zero. The digit $k$ leaves the row and the column, $2(n-1)$ cells, and the rest of the box that lies outside both, $(b-1)^2$ cells: ${{B2.peers}}$ neighbours in all.",
+       "ru": "Уравнение клетки обнуляет остальные $n-1$ цифр клетки. Цифра $k$ уходит из строки и столбца, это $2(n-1)$ клеток, и из той части квадрата, что лежит вне обоих, это $(b-1)^2$ клеток: всего ${{B2.peers}}$ соседей."
+      }
+     },
+     {
+      "text": {
+       "en": "So one given forces $(n-1)+{{B2.peers}}={{B2.zeros}}$ variables to zero. This is the propagation of B1, written in the variables.",
+       "ru": "Значит, одна данная цифра обнуляет $(n-1)+{{B2.peers}}={{B2.zeros}}$ переменных. Это распространение из B1, записанное в переменных."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "${{B2.vars}}$ variables, ${{B2.eqs}}$ equations, ${{B2.zeros}}$ forced zeros.",
+     "ru": "Переменных ${{B2.vars}}$, уравнений ${{B2.eqs}}$, обнулённых ${{B2.zeros}}$."
+    },
+    "erratumAnswer": {
+     "en": "For $n={{B2.err.n}}$: ${{B2.e.vars}}$ variables, ${{B2.e.eqs}}$ equations, ${{B2.e.zeros}}$ forced zeros.",
+     "ru": "При $n={{B2.err.n}}$: переменных ${{B2.e.vars}}$, уравнений ${{B2.e.eqs}}$, обнулённых ${{B2.e.zeros}}$."
+    },
+    "review": {
+     "en": "A model with hundreds of binaries sounds large, but each given removes dozens of them at once. After presolve a typical puzzle is small.",
+     "ru": "Модель с сотнями двоичных переменных кажется большой, но каждая данная цифра сразу убирает десятки из них. После предобработки типичная головоломка оказывается маленькой."
+    },
+    "mistakes": []
+   },
+   "B3": {
+    "hints": [
+     {
+      "en": "With $z_{ab}=1$ the first row must hold for every pair of values, including the worst one. For the pairs, count the neighbours of one cell as in B2.",
+      "ru": "При $z_{ab}=1$ первая строка должна выполняться для любых значений, в том числе для худших. Для пар посчитайте соседей одной клетки, как в B2."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "With $z_{ab}=1$ the first row reads $y_a-y_b\\ge1-M$ and must not cut anything off. The smallest difference is $1-n$, so $1-M\\le1-n$ and $M\\ge n$: the smallest valid value is ${{B3.M}}$.",
+       "ru": "При $z_{ab}=1$ первая строка имеет вид $y_a-y_b\\ge1-M$ и не должна ничего отрезать. Наименьшая разность равна $1-n$, поэтому $1-M\\le1-n$ и $M\\ge n$: наименьшее подходящее значение ${{B3.M}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "Each cell has $2(n-1)+(b-1)^2$ neighbours; counting every pair once gives ${{B3.pairs}}$ pairs, each with its own binary $z_{ab}$ and two rows: ${{B3.rows}}$ inequalities.",
+       "ru": "У каждой клетки $2(n-1)+(b-1)^2$ соседей; считая каждую пару один раз, получаем ${{B3.pairs}}$ пар, у каждой своя двоичная $z_{ab}$ и две строки: ${{B3.rows}}$ неравенств."
+      }
+     },
+     {
+      "text": {
+       "en": "The relaxation of this model is almost empty: with $z_{ab}=\\tfrac{1}{2}$ both rows read $\\pm(y_a-y_b)\\ge1-\\tfrac{n}{2}$, and the grid with the same number in every cell satisfies them. The binary model of B1 has no such point.",
+       "ru": "Релаксация такой модели почти пуста: при $z_{ab}=\\tfrac{1}{2}$ обе строки дают $\\pm(y_a-y_b)\\ge1-\\tfrac{n}{2}$, и им удовлетворяет сетка с одним и тем же числом во всех клетках. У двоичной модели из B1 такой точки нет."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "$M={{B3.M}}$, ${{B3.pairs}}$ pairs, ${{B3.rows}}$ inequalities.",
+     "ru": "$M={{B3.M}}$, пар ${{B3.pairs}}$, неравенств ${{B3.rows}}$."
+    },
+    "erratumAnswer": {
+     "en": "For $n={{B3.err.n}}$: $M={{B3.e.M}}$, ${{B3.e.pairs}}$ pairs, ${{B3.e.rows}}$ inequalities.",
+     "ru": "При $n={{B3.err.n}}$: $M={{B3.e.M}}$, пар ${{B3.e.pairs}}$, неравенств ${{B3.e.rows}}$."
+    },
+    "review": {
+     "en": "Fewer variables is not a better model. One integer per cell needs a big $M$ for every pair of neighbours, and its relaxation tells the solver nothing.",
+     "ru": "Меньше переменных — не значит лучше. Одно целое на клетку требует большого $M$ для каждой пары соседей, а релаксация такой модели ничего не говорит солверу."
+    },
+    "mistakes": []
+   },
+   "C2": {
+    "hints": [
+     {
+      "en": "Every diagonal pair lies in exactly one $2\\times2$ square, and every square holds two diagonal pairs.",
+      "ru": "Каждая диагональная пара лежит ровно в одном квадрате $2\\times2$, и в каждом квадрате две диагональные пары."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "Variables: $n^2={{C2.vars}}$. Equations: $3n={{C2.eq}}$, since each line and each region gets one.",
+       "ru": "Переменных $n^2={{C2.vars}}$. Уравнений $3n={{C2.eq}}$: по одному на строку, столбец и область."
+      }
+     },
+     {
+      "text": {
+       "en": "There are $(n-1)^2={{C2.blocks}}$ squares $2\\times2$, each with two diagonal pairs, so $2(n-1)^2={{C2.pairs}}$ pairwise inequalities.",
+       "ru": "Квадратов $2\\times2$ всего $(n-1)^2={{C2.blocks}}$, в каждом две диагональные пары, поэтому парных неравенств $2(n-1)^2={{C2.pairs}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "One row $x_{rc}+x_{r+1,c}+x_{r,c+1}+x_{r+1,c+1}\\le1$ per square replaces both pairs, and its relaxation is stronger: it also forbids two halves on a diagonal plus two on the other. So ${{C2.blocks}}$ rows instead of ${{C2.pairs}}$.",
+       "ru": "Одна строка $x_{rc}+x_{r+1,c}+x_{r,c+1}+x_{r+1,c+1}\\le1$ на квадрат заменяет обе пары, и её релаксация сильнее: она запрещает и половины на обеих диагоналях сразу. Итого ${{C2.blocks}}$ строк вместо ${{C2.pairs}}$."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "${{C2.vars}}$ variables, ${{C2.eq}}$ equations, ${{C2.pairs}}$ pairwise or ${{C2.blocks}}$ square inequalities.",
+     "ru": "Переменных ${{C2.vars}}$, уравнений ${{C2.eq}}$, парных неравенств ${{C2.pairs}}$ или ${{C2.blocks}}$ по квадратам."
+    },
+    "erratumAnswer": {
+     "en": "For $n={{C2.err.n}}$: ${{C2.e.vars}}$ variables, ${{C2.e.eq}}$ equations, ${{C2.e.pairs}}$ pairwise or ${{C2.e.blocks}}$ square inequalities.",
+     "ru": "При $n={{C2.err.n}}$: переменных ${{C2.e.vars}}$, уравнений ${{C2.e.eq}}$, парных неравенств ${{C2.e.pairs}}$ или ${{C2.e.blocks}}$ по квадратам."
+    },
+    "review": {
+     "en": "Fewer rows and a tighter relaxation at the same time: grouping pairwise conflicts into cliques is one of the cheapest improvements of a model.",
+     "ru": "Меньше строк и при этом более сильная релаксация: объединение попарных конфликтов в клики — одно из самых дешёвых улучшений модели."
+    },
+    "mistakes": []
+   },
+   "C3": {
+    "hints": [
+     {
+      "en": "A placement is a permutation $p$: the cat of row $r$ sits in column $p_r$. Only cats of neighbouring rows can touch, when $|p_{r+1}-p_r|=1$.",
+      "ru": "Расстановка — это перестановка $p$: кот строки $r$ сидит в столбце $p_r$. Касаться могут только коты соседних строк, когда $|p_{r+1}-p_r|=1$."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "A placement with one cat per row and column is a permutation of the columns: $n!={{C3.perm}}$ of them.",
+       "ru": "Расстановка с одним котом на строку и столбец — перестановка столбцов: их $n!={{C3.perm}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "Two cats in different rows and columns touch only at a corner, which happens when the rows are neighbours and $|p_{r+1}-p_r|=1$. Counting the permutations with $|p_{r+1}-p_r|\\ge2$ for every $r$, by the first column and then by cases, gives ${{C3.apart}}$.",
+       "ru": "Два кота в разных строках и столбцах касаются только углами, а это бывает, когда строки соседние и $|p_{r+1}-p_r|=1$. Считая перестановки с $|p_{r+1}-p_r|\\ge2$ для всех $r$, по первому столбцу и далее перебором случаев, получаем ${{C3.apart}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "So without regions the puzzle has ${{C3.apart}}$ solutions. The region equations are what leave exactly one; a puzzle maker checks this with a solver, as in block D.",
+       "ru": "Значит, без областей у головоломки ${{C3.apart}}$ решений. Именно уравнения областей оставляют ровно одно; составитель головоломки проверяет это солвером, как в блоке D."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "${{C3.perm}}$ placements, ${{C3.apart}}$ of them with the cats apart.",
+     "ru": "Расстановок ${{C3.perm}}$, из них с некасающимися котами ${{C3.apart}}$."
+    },
+    "erratumAnswer": {
+     "en": "For $n={{C3.err.n}}$: ${{C3.e.perm}}$ placements, ${{C3.e.apart}}$ with the cats apart.",
+     "ru": "При $n={{C3.err.n}}$: расстановок ${{C3.e.perm}}$, с некасающимися котами ${{C3.e.apart}}$."
+    },
+    "review": {
+     "en": "A feasibility model can have many solutions, and a puzzle needs exactly one. Counting solutions is a different question from finding one, and a solver answers it only with extra rows that cut off what it has found.",
+     "ru": "У модели допустимости может быть много решений, а головоломке нужно ровно одно. Сосчитать решения — другой вопрос, чем найти одно, и солвер отвечает на него только с дополнительными строками, отрезающими уже найденное."
+    },
+    "mistakes": []
+   }
+  },
+  "handout": {
+   "intro": {
+    "en": "This handout follows seminar 11. It starts with assignment and covering, the two classic models whose relaxations behave in opposite ways, and then writes two puzzles, a sudoku and a puzzle with cats, as integer programs in binary variables. Every problem of the seminar is here with its full solution.",
+    "ru": "Этот конспект сопровождает семинар 11. Он начинается с назначений и покрытий — двух классических моделей, чьи релаксации ведут себя противоположно, — а затем записывает две головоломки, судоку и котосудоку, как целочисленные задачи в двоичных переменных. Все задачи семинара приведены здесь с полными решениями."
+   },
+   "convention": {
+    "en": "Binary variables $x\\in\\{0,1\\}$; the relaxation replaces them by $0\\le x\\le1$. In a sudoku with $n=b^2$ digits, $x_{rck}=1$ when cell $(r,c)$ holds the digit $k$, and the boxes are $b\\times b$. On a cat board, $x_{rc}=1$ when a cat sits in cell $(r,c)$.",
+    "ru": "Двоичные переменные $x\\in\\{0,1\\}$; релаксация заменяет их на $0\\le x\\le1$. В судоку с $n=b^2$ цифрами $x_{rck}=1$, если в клетке $(r,c)$ стоит цифра $k$, а квадраты имеют размер $b\\times b$. На поле с котами $x_{rc}=1$, если в клетке $(r,c)$ сидит кот."
+   },
+   "sections": [
+    {
+     "id": "assignment",
+     "title": {
+      "en": "Assignment and total unimodularity",
+      "ru": "Назначения и полная унимодулярность"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "Some integer programs can be solved as linear programs, because every vertex of their relaxation is already integral. The assignment problem is the standard example.",
+        "ru": "Некоторые целочисленные задачи можно решать как линейные, потому что каждая вершина их релаксации уже целая. Стандартный пример — задача о назначениях."
+       }
+      },
+      {
+       "type": "definition",
+       "title": {
+        "en": "Total unimodularity",
+        "ru": "Полная унимодулярность"
+       },
+       "text": {
+        "en": "A matrix is totally unimodular if every square submatrix has determinant $0$, $1$ or $-1$.",
+        "ru": "Матрица вполне унимодулярна, если определитель каждой её квадратной подматрицы равен $0$, $1$ или $-1$."
+       }
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Integral vertices",
+        "ru": "Целые вершины"
+       },
+       "text": {
+        "en": "If $A$ is totally unimodular and $b$ is integral, every vertex of $\\{x:Ax\\le b,\\ x\\ge0\\}$ is integral. The incidence matrix of a bipartite graph is totally unimodular; so assignment and transportation problems have integral LP optima.",
+        "ru": "Если $A$ вполне унимодулярна, а $b$ целый, каждая вершина $\\{x:Ax\\le b,\\ x\\ge0\\}$ целая. Матрица инцидентности двудольного графа вполне унимодулярна, поэтому у задач о назначениях и транспортных задач оптимумы ЛП целые."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "A vertex solves $Bx_B=b'$ for a nonsingular square submatrix $B$ of $[A\\ I]$ and integral $b'$. By Cramer's rule $x_B=\\operatorname{adj}(B)\\,b'/\\det B$, the adjugate is integral and $\\det B=\\pm1$.",
+        "ru": "Вершина решает $Bx_B=b'$ для невырожденной квадратной подматрицы $B$ матрицы $[A\\ I]$ и целого $b'$. По правилу Крамера $x_B=\\operatorname{adj}(B)\\,b'/\\det B$, присоединённая матрица целая, а $\\det B=\\pm1$."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "A1"
+      },
+      {
+       "type": "selfcheck",
+       "question": {
+        "en": "A solver returns a fractional point for a relaxation of an assignment problem. What could be the reason?",
+        "ru": "Солвер вернул дробную точку для релаксации задачи о назначениях. В чём может быть причина?"
+       },
+       "answer": {
+        "en": "Ties: the optimal face contains fractional points, and a non-vertex method may return one. Every vertex is still integral.",
+        "ru": "Равноценные решения: оптимальная грань содержит дробные точки, и метод, не дающий вершину, может вернуть одну из них. Все вершины по-прежнему целые."
+       }
+      }
+     ]
+    },
+    {
+     "id": "covering",
+     "title": {
+      "en": "Covering",
+      "ru": "Покрытия"
+     },
+     "blocks": [
+      {
+       "type": "definition",
+       "title": {
+        "en": "Set covering",
+        "ru": "Задача о покрытии"
+       },
+       "text": {
+        "en": "Given elements $1,\\dots,m$, sets $S_1,\\dots,S_k$ and costs $c_j$, choose sets of least total cost so that every element lies in at least one: $\\min\\sum_jc_jx_j$ subject to $\\sum_{j:\\,i\\in S_j}x_j\\ge1$ for every $i$, $x\\in\\{0,1\\}^k$.",
+        "ru": "Даны элементы $1,\\dots,m$, множества $S_1,\\dots,S_k$ и стоимости $c_j$. Нужно выбрать множества наименьшей суммарной стоимости так, чтобы каждый элемент лежал хотя бы в одном: $\\min\\sum_jc_jx_j$ при $\\sum_{j:\\,i\\in S_j}x_j\\ge1$ для каждого $i$, $x\\in\\{0,1\\}^k$."
+       }
+      },
+      {
+       "type": "p",
+       "text": {
+        "en": "Covering has no luck with its relaxation. An odd cycle already produces a vertex with all halves, and the relaxation can stay strictly below the integer optimum.",
+        "ru": "С релаксацией покрытию не везёт. Нечётный цикл уже даёт вершину из одних половин, и релаксация может остаться строго ниже целого оптимума."
+       }
+      },
+      {
+       "type": "figure",
+       "src": "fig_a2",
+       "caption": {
+        "en": "The ring of A2: the halves of the relaxation and the three cameras of the optimum.",
+        "ru": "Кольцо A2: половины релаксации и три камеры оптимума."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "A2"
+      },
+      {
+       "type": "p",
+       "text": {
+        "en": "The greedy rule takes the set with the lowest cost per newly covered element until everything is covered. Its cost is at most $H(d)=1+\\tfrac{1}{2}+\\dots+\\tfrac{1}{d}$ times the optimum, where $d$ is the size of the largest set, and on small examples it already loses.",
+        "ru": "Жадное правило берёт множество с наименьшей стоимостью на один новый покрытый элемент, пока всё не покрыто. Его стоимость не больше $H(d)=1+\\tfrac{1}{2}+\\dots+\\tfrac{1}{d}$ оптимумов, где $d$ — размер наибольшего множества, и на маленьких примерах оно уже проигрывает."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "A3"
+      },
+      {
+       "type": "trap",
+       "text": {
+        "en": "A cheap price per element is not a reason to buy a set. A3 shows the typical failure: the first greedy choice is not in any optimal cover.",
+        "ru": "Низкая цена за элемент — не повод брать множество. A3 показывает типичную ошибку: первый жадный выбор не входит ни в одно оптимальное покрытие."
+       }
+      }
+     ]
+    },
+    {
+     "id": "sudoku",
+     "title": {
+      "en": "Sudoku in binary variables",
+      "ru": "Судоку в двоичных переменных"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "A sudoku is a feasibility problem: no objective, only rules. Written with one binary per cell and digit, every rule becomes a short equation.",
+        "ru": "Судоку — задача допустимости: цели нет, есть только правила. Если взять по двоичной переменной на клетку и цифру, каждое правило становится коротким уравнением."
+       }
+      },
+      {
+       "type": "definition",
+       "title": {
+        "en": "The sudoku model",
+        "ru": "Модель судоку"
+       },
+       "text": {
+        "en": "Variables $x_{rck}\\in\\{0,1\\}$ for $r,c,k=1,\\dots,n$. Equations: $\\sum_kx_{rck}=1$ for every cell; $\\sum_cx_{rck}=1$ for every row and digit; $\\sum_rx_{rck}=1$ for every column and digit; $\\sum_{(r,c)\\in B}x_{rck}=1$ for every box and digit. Givens fix $x_{rck}=1$. That is $n^3$ variables and $4n^2$ equations.",
+        "ru": "Переменные $x_{rck}\\in\\{0,1\\}$ для $r,c,k=1,\\dots,n$. Уравнения: $\\sum_kx_{rck}=1$ для каждой клетки; $\\sum_cx_{rck}=1$ для каждой строки и цифры; $\\sum_rx_{rck}=1$ для каждого столбца и цифры; $\\sum_{(r,c)\\in B}x_{rck}=1$ для каждого квадрата и цифры. Данные цифры фиксируют $x_{rck}=1$. Итого $n^3$ переменных и $4n^2$ уравнений."
+       }
+      },
+      {
+       "type": "list",
+       "items": [
+        {
+         "en": "Propagation: a variable at one forces every other variable of its equations to zero; an equation with one free variable left fixes it at one.",
+         "ru": "Распространение: переменная, равная единице, обнуляет остальные переменные своих уравнений; уравнение с одной свободной переменной фиксирует её равной единице."
+        },
+        {
+         "en": "Branching: fix a free variable at one and at zero, preferably one from the equation with the fewest free variables, and propagate again.",
+         "ru": "Ветвление: зафиксируйте свободную переменную равной единице и нулю, лучше из уравнения с наименьшим числом свободных переменных, и снова распространяйте."
+        },
+        {
+         "en": "A node is closed when an equation has no free variable left and its sum is zero: the puzzle has no solution there.",
+         "ru": "Узел закрывается, когда в каком-то уравнении не осталось свободных переменных, а сумма равна нулю: решения там нет."
+        }
+       ]
+      },
+      {
+       "type": "figure",
+       "src": "fig_b1",
+       "caption": {
+        "en": "B1 solved: the givens on a shaded background, the forced digits in red.",
+        "ru": "Решённое B1: исходные цифры выделены фоном, найденные — красные."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "B1"
+      },
+      {
+       "type": "problem",
+       "id": "B2"
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Uniqueness by one more row",
+        "ru": "Единственность одной строкой"
+       },
+       "text": {
+        "en": "Let $x^*$ be a solution and $O=\\{(r,c,k):x^*_{rck}=1\\}$. The puzzle has another solution if and only if the model with the extra row $\\sum_{(r,c,k)\\in O}x_{rck}\\le n^2-1$ is feasible.",
+        "ru": "Пусть $x^*$ — решение и $O=\\{(r,c,k):x^*_{rck}=1\\}$. У головоломки есть другое решение тогда и только тогда, когда модель с дополнительной строкой $\\sum_{(r,c,k)\\in O}x_{rck}\\le n^2-1$ допустима."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "Every solution has exactly $n^2$ ones, one per cell. The sum over $O$ equals $n^2$ only when all ones of the solution are at the places of $x^*$, that is, for $x^*$ itself; every other solution has the sum at most $n^2-1$.",
+        "ru": "У каждого решения ровно $n^2$ единиц, по одной на клетку. Сумма по $O$ равна $n^2$, только когда все единицы решения стоят на местах $x^*$, то есть для самого $x^*$; у любого другого решения эта сумма не больше $n^2-1$."
+       }
+      }
+     ]
+    },
+    {
+     "id": "integer",
+     "title": {
+      "en": "One integer per cell",
+      "ru": "Одно целое число на клетку"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "A shorter model gives each cell one integer $y_{rc}\\in\\{1,\\dots,n\\}$. «All different» is not linear, so every pair of neighbouring cells needs a binary $z_{ab}$ and two rows with a big $M$.",
+        "ru": "Более короткая модель даёт каждой клетке одно целое $y_{rc}\\in\\{1,\\dots,n\\}$. «Все разные» не линейно, поэтому каждой паре соседних клеток нужна двоичная $z_{ab}$ и две строки с большим $M$."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "B3"
+      },
+      {
+       "type": "intuition",
+       "text": {
+        "en": "The binary model says «this cell holds a seven» directly; the integer model only says «this cell holds a number» and has to rule out every equality separately. The solver sees the difference in the relaxation: the first is tight, the second allows the grid with the same number everywhere.",
+        "ru": "Двоичная модель прямо говорит «в этой клетке семёрка»; целочисленная говорит лишь «в этой клетке число» и должна отдельно запрещать каждое равенство. Солвер видит разницу в релаксации: первая тесная, вторая допускает сетку с одним и тем же числом везде."
+       }
+      },
+      {
+       "type": "trap",
+       "text": {
+        "en": "The smallest valid $M$ is the best one. A larger $M$ is still correct, but it makes the relaxation weaker and the numbers worse conditioned.",
+        "ru": "Лучше всего наименьшее подходящее $M$. Большее $M$ тоже верно, но ослабляет релаксацию и ухудшает обусловленность."
+       }
+      }
+     ]
+    },
+    {
+     "id": "cats",
+     "title": {
+      "en": "The cat sudoku",
+      "ru": "Котосудоку"
+     },
+     "blocks": [
+      {
+       "type": "definition",
+       "title": {
+        "en": "The cat model",
+        "ru": "Модель котов"
+       },
+       "text": {
+        "en": "An $n\\times n$ board with $n$ regions. Variables $x_{rc}\\in\\{0,1\\}$. Equations $\\sum_cx_{rc}=1$, $\\sum_rx_{rc}=1$ and $\\sum_{(r,c)\\in R}x_{rc}=1$; inequalities $x_{rc}+x_{r+1,c}+x_{r,c+1}+x_{r+1,c+1}\\le1$ for the $(n-1)^2$ squares.",
+        "ru": "Поле $n\\times n$ с $n$ областями. Переменные $x_{rc}\\in\\{0,1\\}$. Уравнения $\\sum_cx_{rc}=1$, $\\sum_rx_{rc}=1$ и $\\sum_{(r,c)\\in R}x_{rc}=1$; неравенства $x_{rc}+x_{r+1,c}+x_{r,c+1}+x_{r+1,c+1}\\le1$ для $(n-1)^2$ квадратов."
+       }
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Cliques instead of pairs",
+        "ru": "Клики вместо пар"
+       },
+       "text": {
+        "en": "If binaries $x_1,\\dots,x_q$ conflict pairwise, the single row $x_1+\\dots+x_q\\le1$ has the same integer points as the $\\binom{q}{2}$ rows $x_i+x_j\\le1$, and its relaxation is contained in theirs.",
+        "ru": "Если двоичные $x_1,\\dots,x_q$ попарно конфликтуют, одна строка $x_1+\\dots+x_q\\le1$ имеет те же целые точки, что и $\\binom{q}{2}$ строк $x_i+x_j\\le1$, а её релаксация содержится в их релаксации."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "A binary point satisfies all pairs exactly when at most one $x_i$ is one, which is the clique row. The clique row implies each pair row because all $x\\ge0$. The point with every $x_i=\\tfrac{1}{2}$ and $q\\ge3$ satisfies the pairs and not the clique row.",
+        "ru": "Двоичная точка удовлетворяет всем парам ровно тогда, когда не больше одной $x_i$ равна единице, — это и есть строка клики. Строка клики влечёт каждую парную, потому что все $x\\ge0$. Точка со всеми $x_i=\\tfrac{1}{2}$ при $q\\ge3$ удовлетворяет парам, но не строке клики."
+       }
+      },
+      {
+       "type": "figure",
+       "src": "fig_c1",
+       "caption": {
+        "en": "The board of C1 with its six cats.",
+        "ru": "Поле C1 с шестью котами."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "C1"
+      },
+      {
+       "type": "problem",
+       "id": "C2"
+      },
+      {
+       "type": "problem",
+       "id": "C3"
+      },
+      {
+       "type": "selfcheck",
+       "question": {
+        "en": "Why are there no inequalities for cats in the same row or column touching side by side?",
+        "ru": "Почему нет неравенств для котов, касающихся боками в одной строке или столбце?"
+       },
+       "answer": {
+        "en": "The row and column equations already allow only one cat per line, so two cats side by side are excluded. Only diagonal neighbours remain.",
+        "ru": "Уравнения строк и столбцов и так разрешают одного кота на линию, поэтому два кота бок о бок исключены. Остаются только соседи по диагонали."
+       }
+      }
+     ]
+    },
+    {
+     "id": "search",
+     "title": {
+      "en": "How a solver searches",
+      "ru": "Как солвер перебирает"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "With a constant objective, branch and bound has no bound to compare: a node is closed only when it is infeasible. What decides the work is propagation and the choice of the branching variable.",
+        "ru": "При постоянной цели у метода ветвей и границ нет оценки для сравнения: узел закрывается, только когда он недопустим. Работу определяют распространение и выбор переменной для ветвления."
+       }
+      },
+      {
+       "type": "figure",
+       "src": "fig_d2",
+       "caption": {
+        "en": "Placements of a depth-first search on two sudokus: first empty cell against the cell with the fewest candidates.",
+        "ru": "Поиск в глубину на двух судоку: сколько цифр он ставит, если идти по первой свободной клетке и если по клетке с самым коротким списком вариантов."
+       }
+      },
+      {
+       "type": "trap",
+       "text": {
+        "en": "The number of nodes depends on the order of the search far more than on the size of the model. Compare models only with the same search, and expect a different solver to give different counts.",
+        "ru": "Число узлов зависит от порядка перебора гораздо сильнее, чем от размера модели. Сравнивайте модели только при одном и том же переборе и не удивляйтесь, что другой солвер даст другие числа."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "cheatsheet": {
+   "sections": [
+    {
+     "id": "tu",
+     "title": {
+      "en": "Integral by structure",
+      "ru": "Целое по устройству"
+     },
+     "items": [
+      {
+       "en": "TU: every square minor in $\\{0,\\pm1\\}$; $b$ integral $\\Rightarrow$ integral vertices.",
+       "ru": "ВУ: каждый квадратный минор в $\\{0,\\pm1\\}$; $b$ целый $\\Rightarrow$ вершины целые."
+      },
+      {
+       "en": "Bipartite incidence is TU: assignment, transportation.",
+       "ru": "Инцидентность двудольного графа ВУ: назначения, транспортная задача."
+      },
+      {
+       "en": "Proof of optimality: potentials $u_i+v_j\\le c_{ij}$, equality on chosen cells.",
+       "ru": "Доказательство оптимальности: потенциалы $u_i+v_j\\le c_{ij}$, равенство в выбранных клетках."
+      }
+     ]
+    },
+    {
+     "id": "cover",
+     "title": {
+      "en": "Covering",
+      "ru": "Покрытие"
+     },
+     "items": [
+      {
+       "en": "$\\min c^{\\top}x$, $\\sum_{j:\\,i\\in S_j}x_j\\ge1$, $x\\in\\{0,1\\}^k$.",
+       "ru": "$\\min c^{\\top}x$, $\\sum_{j:\\,i\\in S_j}x_j\\ge1$, $x\\in\\{0,1\\}^k$."
+      },
+      {
+       "en": "Odd cycle: all halves, a gap is possible.",
+       "ru": "Нечётный цикл: одни половины, возможен разрыв."
+      },
+      {
+       "en": "Greedy: least cost per new element; within $H(d)$ of the optimum.",
+       "ru": "Жадно: наименьшая стоимость на новый элемент; не хуже $H(d)$ оптимумов."
+      },
+      {
+       "en": "An element in one set only forces that set.",
+       "ru": "Элемент только в одном множестве делает его обязательным."
+      }
+     ]
+    },
+    {
+     "id": "sudoku",
+     "title": {
+      "en": "Sudoku",
+      "ru": "Судоку"
+     },
+     "items": [
+      {
+       "en": "$x_{rck}\\in\\{0,1\\}$; cell, row, column and box equations, each $\\sum=1$.",
+       "ru": "$x_{rck}\\in\\{0,1\\}$; уравнения клетки, строки, столбца и квадрата, каждое $\\sum=1$."
+      },
+      {
+       "en": "$n^3$ variables, $4n^2$ equations; a given fixes one variable at one.",
+       "ru": "$n^3$ переменных, $4n^2$ уравнений; каждая подсказка задаёт одну переменную."
+      },
+      {
+       "en": "A given forces $(n-1)+2(n-1)+(b-1)^2$ zeros.",
+       "ru": "Данная цифра обнуляет $(n-1)+2(n-1)+(b-1)^2$ переменных."
+      },
+      {
+       "en": "Unique $\\iff$ infeasible with $\\sum_{x^*=1}x\\le n^2-1$.",
+       "ru": "Единственно $\\iff$ недопустимо с $\\sum_{x^*=1}x\\le n^2-1$."
+      }
+     ]
+    },
+    {
+     "id": "bigm",
+     "title": {
+      "en": "One integer per cell",
+      "ru": "Одно целое на клетку"
+     },
+     "items": [
+      {
+       "en": "$y_a\\ne y_b$: $y_a-y_b\\ge1-Mz$, $y_b-y_a\\ge1-M(1-z)$, smallest $M=n$.",
+       "ru": "$y_a\\ne y_b$: $y_a-y_b\\ge1-Mz$, $y_b-y_a\\ge1-M(1-z)$, наименьшее $M=n$."
+      },
+      {
+       "en": "One $z$ and two rows per pair of neighbours; weak relaxation.",
+       "ru": "По $z$ и две строки на пару соседей; слабая релаксация."
+      }
+     ]
+    },
+    {
+     "id": "cats",
+     "title": {
+      "en": "Cat sudoku",
+      "ru": "Котосудоку"
+     },
+     "items": [
+      {
+       "en": "$x_{rc}\\in\\{0,1\\}$; rows, columns, regions: $\\sum=1$.",
+       "ru": "$x_{rc}\\in\\{0,1\\}$; строки, столбцы, области: $\\sum=1$."
+      },
+      {
+       "en": "Touching: one row per $2\\times2$ square, $\\sum\\le1$; $(n-1)^2$ rows.",
+       "ru": "Касание: строка на квадрат $2\\times2$, $\\sum\\le1$; $(n-1)^2$ строк."
+      },
+      {
+       "en": "Cliques beat pairs: same integers, tighter relaxation.",
+       "ru": "Клики лучше пар: те же целые, релаксация теснее."
+      }
+     ]
+    },
+    {
+     "id": "search",
+     "title": {
+      "en": "Search",
+      "ru": "Перебор"
+     },
+     "items": [
+      {
+       "en": "Constant objective: close a node only when infeasible.",
+       "ru": "Постоянная цель: узел закрывается, только если недопустим."
+      },
+      {
+       "en": "Propagate first; then branch where an equation has the fewest free variables.",
+       "ru": "Сначала распространение; ветвление по самому короткому уравнению."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

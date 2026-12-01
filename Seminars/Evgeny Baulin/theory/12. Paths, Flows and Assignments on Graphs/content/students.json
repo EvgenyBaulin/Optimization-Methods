@@ -1,0 +1,1064 @@
+{
+ "id": "seminar-12",
+ "data": {
+  "A2": {
+   "dijkstra": 7,
+   "true": 6,
+   "order": "s,a,c,b,t",
+   "path": "s,b,a,c,t",
+   "bf": [
+    0,
+    2,
+    6,
+    4,
+    6
+   ],
+   "e": {
+    "dijkstra": 7,
+    "true": 5
+   }
+  },
+  "A3": {
+   "weight": 20,
+   "tree": "w_{46}=2,\\ w_{23}=3,\\ w_{12}=4,\\ w_{34}=5,\\ w_{25}=6",
+   "threshold": 6,
+   "e": {
+    "weight": 23,
+    "threshold": 9
+   }
+  },
+  "B2": {
+   "delta": 3,
+   "value": 7,
+   "e": {
+    "delta": 2,
+    "value": 6
+   }
+  },
+  "B3": {
+   "matching": 4,
+   "hall": 3,
+   "e": {
+    "matching": 3,
+    "hall": 2
+   }
+  },
+  "C2": {
+   "bound": 16,
+   "rows": [
+    4,
+    2,
+    4,
+    2
+   ],
+   "cols": [
+    0,
+    2,
+    0,
+    2
+   ],
+   "reduced": [
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     4,
+     5
+    ],
+    [
+     5,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     6,
+     4
+    ]
+   ],
+   "lines": 3,
+   "delta": 1,
+   "opt": 17,
+   "perm": [
+    3,
+    2,
+    4,
+    1
+   ],
+   "e": {
+    "bound": 18,
+    "opt": 19
+   }
+  },
+  "C3": {
+   "opt": 53,
+   "plan": [
+    [
+     5,
+     2,
+     0
+    ],
+    [
+     0,
+     4,
+     4
+    ]
+   ],
+   "left": [
+    2,
+    0
+   ],
+   "x12": 2,
+   "surplus": 2,
+   "u": [
+    0,
+    -1
+   ],
+   "v": [
+    5,
+    4,
+    3,
+    0
+   ],
+   "minRed": 1,
+   "e": {
+    "opt": 68,
+    "x12": 2
+   }
+  },
+  "answers": {
+   "A2": {
+    "dijkstra": {
+     "type": "number",
+     "value": 7,
+     "tol": 0.0005
+    },
+    "true": {
+     "type": "number",
+     "value": 6,
+     "tol": 0.0005
+    }
+   },
+   "A3": {
+    "weight": {
+     "type": "number",
+     "value": 20,
+     "tol": 0.0005
+    },
+    "threshold": {
+     "type": "number",
+     "value": 6,
+     "tol": 0.0005
+    }
+   },
+   "B2": {
+    "delta": {
+     "type": "number",
+     "value": 3,
+     "tol": 0.0005
+    },
+    "value": {
+     "type": "number",
+     "value": 7,
+     "tol": 0.0005
+    }
+   },
+   "B3": {
+    "matching": {
+     "type": "number",
+     "value": 4,
+     "tol": 0.0005
+    },
+    "hall": {
+     "type": "number",
+     "value": 3,
+     "tol": 0.0005
+    }
+   },
+   "C2": {
+    "bound": {
+     "type": "number",
+     "value": 16,
+     "tol": 0.0005
+    },
+    "opt": {
+     "type": "number",
+     "value": 17,
+     "tol": 0.0005
+    }
+   },
+   "C3": {
+    "opt": {
+     "type": "number",
+     "value": 53,
+     "tol": 0.0005
+    },
+    "x12": {
+     "type": "number",
+     "value": 2,
+     "tol": 0.0005
+    }
+   }
+  },
+  "exit": {
+   "relax": 72
+  }
+ },
+ "content": {
+  "main": {
+   "blocks": {
+    "E": {
+     "summary": {
+      "title": {
+       "en": "Three takeaways",
+       "ru": "Три главных вывода"
+      },
+      "items": [
+       {
+        "en": "Shortest paths are relaxations in a clever order. Dijkstra's order is safe only for nonnegative lengths; Bellman–Ford handles negative arcs in $|V|-1$ passes, and one extra pass detects a reachable negative cycle.",
+        "ru": "Кратчайшие пути — это релаксации в умном порядке. Порядок Дейкстры безопасен только при неотрицательных длинах; Беллман–Форд справляется с отрицательными дугами за $|V|-1$ проходов, а ещё один проход находит достижимый отрицательный цикл."
+       },
+       {
+        "en": "A maximum flow comes with a minimum cut of the same value, read off the last residual graph by a search from $s$. Report the cut with the flow, it is the proof.",
+        "ru": "Максимальный поток приходит вместе с минимальным разрезом той же величины, который даёт поиск из $s$ в остаточном графе после последнего увеличения. Сообщайте разрез вместе с потоком, это и есть доказательство."
+       },
+       {
+        "en": "Transportation and assignment are cheapest flows. Their matrices are totally unimodular, so the LP gives an integer optimum, and potentials with nonnegative reduced costs prove it. A side constraint can take that away.",
+        "ru": "Перевозки и назначения — это потоки наименьшей стоимости. Их матрицы вполне унимодулярны, поэтому ЛП даёт целый оптимум, а потенциалы с неотрицательными оценками это доказывают. Дополнительное ограничение может всё это отнять."
+       }
+      ]
+     },
+     "exit": {
+      "items": [
+       {
+        "answer": {
+         "en": "$(n-1)\\,m={{exit.relax}}$: $|V|-1$ passes, each over all arcs. The check is one more pass.",
+         "ru": "$(n-1)\\,m={{exit.relax}}$: $|V|-1$ проходов, каждый по всем дугам. Проверка — ещё один проход."
+        }
+       },
+       {
+        "answer": {
+         "en": "A cut: the set $S$ reachable from $s$ in the final residual graph and the arcs leaving it. The sum of their capacities equals the flow value, and no flow can exceed any cut.",
+         "ru": "Разрез: множество $S$, достижимое из $s$ в последнем остаточном графе, и выходящие из него дуги. Сумма их ёмкостей равна величине потока, а никакой поток не превосходит никакой разрез."
+        }
+       },
+       {
+        "answer": {
+         "en": "Fractional supplies, demands or capacities, and any constraint that is not a flow constraint: a budget across routes, a fixed charge, several commodities sharing an arc.",
+         "ru": "Дробные запасы, потребности или ёмкости и любое ограничение, не являющееся ограничением потока: общий бюджет на несколько маршрутов, фиксированный платёж, несколько товаров на одной дуге."
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "problems": {
+   "A2": {
+    "hints": [
+     {
+      "en": "Dijkstra settles $a$ before $b$. Which path to $a$ does it never use?",
+      "ru": "Дейкстра фиксирует $a$ раньше $b$. Какой путь в $a$ он так и не использует?"
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "Dijkstra settles the vertices in the order ${{A2.order}}$. When $b$ is settled, the arc $(b,a)$ would give $a$ a smaller label, but $a$ is already settled and its arcs were relaxed with the old value. So Dijkstra reports $d(t)={{A2.dijkstra}}$.",
+       "ru": "Дейкстра фиксирует вершины в порядке ${{A2.order}}$. Когда фиксируется $b$, дуга $(b,a)$ дала бы $a$ меньшую метку, но $a$ уже зафиксирована, и её дуги релаксированы со старым значением. Поэтому Дейкстра сообщает $d(t)={{A2.dijkstra}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "Bellman–Ford relaxes all arcs $|V|-1$ times and ends with $d={{A2.bf}}$ for $s,a,b,c,t$; one more pass changes nothing, so there is no negative cycle.",
+       "ru": "Беллман–Форд делает $|V|-1$ проходов по всем дугам и заканчивает с $d={{A2.bf}}$ для $s,a,b,c,t$; ещё один проход ничего не меняет, значит, отрицательного цикла нет."
+      }
+     },
+     {
+      "text": {
+       "en": "The shortest path is ${{A2.path}}$ of length ${{A2.true}}$. It first goes to $b$, which looks expensive, and gains on the negative arc.",
+       "ru": "Кратчайший путь — ${{A2.path}}$ длины ${{A2.true}}$. Он сначала идёт в $b$, что кажется дорого, и выигрывает на отрицательной дуге."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "Dijkstra ${{A2.dijkstra}}$, true distance ${{A2.true}}$ along ${{A2.path}}$.",
+     "ru": "Дейкстра ${{A2.dijkstra}}$, настоящее расстояние ${{A2.true}}$ по пути ${{A2.path}}$."
+    },
+    "erratumAnswer": {
+     "en": "With $w(b,a)={{A2.err.w}}$ Dijkstra still reports ${{A2.e.dijkstra}}$, and the true distance is ${{A2.e.true}}$.",
+     "ru": "При $w(b,a)={{A2.err.w}}$ Дейкстра по-прежнему сообщает ${{A2.e.dijkstra}}$, а настоящее расстояние равно ${{A2.e.true}}$."
+    },
+    "review": {
+     "en": "The correctness proof of Dijkstra uses $w\\ge0$ in one place: the rest of a path cannot get shorter. A negative arc breaks exactly that step. Adding a constant to all lengths does not repair it, because it penalises paths with more arcs.",
+     "ru": "Доказательство корректности Дейкстры использует $w\\ge0$ в одном месте: остаток пути не может стать короче. Отрицательная дуга ломает именно этот шаг. Прибавить ко всем длинам константу не поможет: это штрафует пути с большим числом дуг."
+    },
+    "mistakes": []
+   },
+   "A3": {
+    "hints": [
+     {
+      "en": "Kruskal: take the links by increasing price and skip one that closes a cycle. For the price, look at the cycle that $\\{5,6\\}$ closes with the tree.",
+      "ru": "Краскал: берите связи по возрастанию цены и пропускайте ту, что замыкает цикл. Для цены посмотрите на цикл, который $\\{5,6\\}$ замыкает с деревом."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "Kruskal takes the links by increasing price and skips a link only when it would close a cycle. The tree is ${{A3.tree}}$ with total cost ${{A3.weight}}$; every other link closes a cycle.",
+       "ru": "Краскал берёт связи по возрастанию цены и пропускает связь, только если она замкнула бы цикл. Дерево: ${{A3.tree}}$, общая стоимость ${{A3.weight}}$; любая другая связь замыкает цикл."
+      }
+     },
+     {
+      "text": {
+       "en": "Cycle property: a link outside the tree belongs to some cheapest network only if its price is at most the most expensive link on the tree path between its ends. The tree path from $5$ to $6$ goes through $2$, $3$ and $4$, and its most expensive link costs ${{A3.threshold}}$.",
+       "ru": "Свойство цикла: связь вне дерева входит в какую-нибудь самую дешёвую сеть, только если её цена не больше самой дорогой связи на пути по дереву между её концами. Путь по дереву от $5$ до $6$ идёт через $2$, $3$ и $4$, и самая дорогая связь на нём стоит ${{A3.threshold}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "So $\\{5,6\\}$ enters some cheapest network when its price falls to ${{A3.threshold}}$, in place of that link, and every cheapest network when it falls below.",
+       "ru": "Значит, $\\{5,6\\}$ входит в какую-нибудь самую дешёвую сеть, когда её цена падает до ${{A3.threshold}}$, вместо этой связи, и во все самые дешёвые сети, когда падает ниже."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "Cost ${{A3.weight}}$; the link $\\{5,6\\}$ enters at the price ${{A3.threshold}}$.",
+     "ru": "Стоимость ${{A3.weight}}$; связь $\\{5,6\\}$ входит при цене ${{A3.threshold}}$."
+    },
+    "erratumAnswer": {
+     "en": "With the link $\\{2,5\\}$ at ${{A3.err.w}}$ the cheapest network costs ${{A3.e.weight}}$ and $\\{5,6\\}$ enters at ${{A3.e.threshold}}$.",
+     "ru": "Если связь $\\{2,5\\}$ стоит ${{A3.err.w}}$, самая дешёвая сеть стоит ${{A3.e.weight}}$, а $\\{5,6\\}$ входит при цене ${{A3.e.threshold}}$."
+    },
+    "review": {
+     "en": "The cut property builds the tree and the cycle property says which links could replace a tree link. Together they answer price questions without building the tree again.",
+     "ru": "Свойство разреза строит дерево, а свойство цикла говорит, какие связи могут заменить связь дерева. Вместе они отвечают на вопросы о ценах, не строя дерево заново."
+    },
+    "mistakes": []
+   },
+   "B2": {
+    "hints": [
+     {
+      "en": "The residual graph has the arc $b\\to a$, with capacity equal to the flow on $a\\to b$.",
+      "ru": "В остаточном графе есть дуга $b\\to a$ с ёмкостью, равной потоку по $a\\to b$."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "After the first path the arcs $s\\to a$, $a\\to b$ and $b\\to t$ are full. Going forward, $b$ is reached only by $s\\to b$, and from $b$ nothing is free, so indeed no path has free capacity on every arc.",
+       "ru": "После первого пути дуги $s\\to a$, $a\\to b$ и $b\\to t$ заполнены. Двигаясь вперёд, в $b$ можно попасть только по $s\\to b$, а из $b$ ничего не свободно, так что пути со свободной ёмкостью на всех дугах действительно нет."
+      }
+     },
+     {
+      "text": {
+       "en": "The residual graph has $b\\to a$ with capacity ${{B2.params.sent}}$. The path $s\\to b\\to a\\to t$ has bottleneck $\\min\\{u(s,b),\\,{{B2.params.sent}},\\,u(a,t)\\}={{B2.delta}}$: it brings flow to $b$, cancels that much on $a\\to b$ and sends it through $a\\to t$ instead.",
+       "ru": "В остаточном графе есть $b\\to a$ с ёмкостью ${{B2.params.sent}}$. У пути $s\\to b\\to a\\to t$ узкое место $\\min\\{u(s,b),\\,{{B2.params.sent}},\\,u(a,t)\\}={{B2.delta}}$: он приводит поток в $b$, отменяет столько же на $a\\to b$ и пускает его через $a\\to t$."
+      }
+     },
+     {
+      "text": {
+       "en": "The flow is now ${{B2.value}}$, and the cut $S=\\{s\\}$ has capacity $u(s,a)+u(s,b)={{B2.value}}$, so this flow is maximum.",
+       "ru": "Теперь поток равен ${{B2.value}}$, а разрез $S=\\{s\\}$ имеет ёмкость $u(s,a)+u(s,b)={{B2.value}}$, значит, этот поток максимален."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "Bottleneck ${{B2.delta}}$ along $s\\to b\\to a\\to t$; maximum flow ${{B2.value}}$.",
+     "ru": "Узкое место ${{B2.delta}}$ на пути $s\\to b\\to a\\to t$; максимальный поток ${{B2.value}}$."
+    },
+    "erratumAnswer": {
+     "en": "With $u(s,b)={{B2.err.u}}$ the bottleneck is ${{B2.e.delta}}$ and the maximum flow ${{B2.e.value}}$.",
+     "ru": "При $u(s,b)={{B2.err.u}}$ узкое место равно ${{B2.e.delta}}$, а максимальный поток ${{B2.e.value}}$."
+    },
+    "review": {
+     "en": "A flow that blocks every forward path need not be maximum. Backward arcs let an augmentation undo an earlier choice; a greedy method without them can stop too early.",
+     "ru": "Поток, перекрывший все пути вперёд, не обязательно максимален. Обратные дуги позволяют увеличению отменить прежний выбор; жадный метод без них может остановиться слишком рано."
+    },
+    "mistakes": []
+   },
+   "B3": {
+    "hints": [
+     {
+      "en": "Look at couriers $1$, $2$ and $3$ together.",
+      "ru": "Посмотрите на курьеров $1$, $2$ и $3$ вместе."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "The network: arcs $s\\to$ courier, courier $\\to$ request for each allowed pair, request $\\to t$, all of capacity $1$. An integral flow is a set of pairs that uses no courier and no request twice, and its value is their number.",
+       "ru": "Сеть: дуги $s\\to$ курьер, курьер $\\to$ заказ для каждой допустимой пары, заказ $\\to t$, все ёмкости $1$. Целый поток — набор пар, где ни курьер, ни заказ не используется дважды, а его величина — число пар."
+      }
+     },
+     {
+      "text": {
+       "en": "Couriers $1$, $2$ and $3$ can only take $a$ and $b$, so at most two of them are served and at most ${{B3.matching}}$ requests in all. The pairs $2\\to a$, $3\\to b$, $4\\to d$, $5\\to e$ reach that number.",
+       "ru": "Курьеры $1$, $2$ и $3$ могут взять только $a$ и $b$, поэтому заняты не больше двух из них и всего выполнено не больше ${{B3.matching}}$ заказов. Пары $2\\to a$, $3\\to b$, $4\\to d$, $5\\to e$ дают это число."
+      }
+     },
+     {
+      "text": {
+       "en": "A single courier and any pair of couriers have at least as many requests in their lists as members, while the group $\\{1,2,3\\}$ has only $a$ and $b$. The smallest such group has ${{B3.hall}}$ couriers.",
+       "ru": "У одного курьера и у любой пары курьеров в списках не меньше заказов, чем людей, а у группы $\\{1,2,3\\}$ только $a$ и $b$. Самая маленькая такая группа состоит из ${{B3.hall}}$ курьеров."
+      }
+     },
+     {
+      "text": {
+       "en": "The group is a minimum cut in disguise: put $s$, couriers $1,2,3$ and requests $a,b$ on the source side. The cut arcs are $s\\to4$, $s\\to5$, $a\\to t$, $b\\to t$, of capacity ${{B3.matching}}$, equal to the flow.",
+       "ru": "Эта группа — замаскированный минимальный разрез: поместите $s$, курьеров $1,2,3$ и заказы $a,b$ на сторону истока. Дуги разреза $s\\to4$, $s\\to5$, $a\\to t$, $b\\to t$ имеют ёмкость ${{B3.matching}}$, равную потоку."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "${{B3.matching}}$ requests served; the smallest group has ${{B3.hall}}$ couriers.",
+     "ru": "Выполнено ${{B3.matching}}$ заказа; самая маленькая группа — ${{B3.hall}}$ курьера."
+    },
+    "erratumAnswer": {
+     "en": "If courier ${{B3.err.k}}$ can take only $b$, at most ${{B3.e.matching}}$ requests are served and the smallest group has ${{B3.e.hall}}$ couriers.",
+     "ru": "Если курьер ${{B3.err.k}}$ может взять только $b$, выполнено не больше ${{B3.e.matching}}$ заказов, а самая маленькая группа — ${{B3.e.hall}}$ курьера."
+    },
+    "review": {
+     "en": "This is Hall's theorem, which is max-flow min-cut for bipartite graphs: either every courier can be served, or a small group of couriers proves that this is impossible.",
+     "ru": "Это теорема Холла, то есть теорема о максимальном потоке и минимальном разрезе для двудольных графов: либо всех курьеров можно занять, либо небольшая группа курьеров доказывает, что это невозможно."
+    },
+    "mistakes": []
+   },
+   "C2": {
+    "hints": [
+     {
+      "en": "After the two subtractions two couriers have their only zero in the same column; the lines tell you by how much to adjust.",
+      "ru": "После двух вычитаний у двух курьеров единственный ноль в одном и том же столбце; линии подскажут, на сколько корректировать."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "Row minima ${{C2.rows}}$, then column minima ${{C2.cols}}$ of the result. Every assignment loses exactly their sum, so each costs at least ${{C2.bound}}$, and the reduced matrix is ${{C2.reduced}}$.",
+       "ru": "Минимумы строк ${{C2.rows}}$, затем минимумы столбцов результата ${{C2.cols}}$. Каждое назначение теряет ровно их сумму, поэтому любое стоит не меньше ${{C2.bound}}$, а приведённая матрица равна ${{C2.reduced}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "The first and the last courier have their only zero in the first column, so the zeros hold no perfect matching: ${{C2.lines}}$ lines, the first column and the second and third rows, cover them all.",
+       "ru": "У первого и последнего курьеров единственный ноль стоит в первом столбце, поэтому совершенного паросочетания по нулям нет: ${{C2.lines}}$ линии — первый столбец, вторая и третья строки — покрывают все нули."
+      }
+     },
+     {
+      "text": {
+       "en": "The smallest uncovered entry is ${{C2.delta}}$. Subtract it from the uncovered entries and add it to the doubly covered ones: the bound rises by that much, to ${{C2.opt}}$, and the zeros now hold the assignment ${{C2.perm}}$ (the request of each courier).",
+       "ru": "Наименьший непокрытый элемент равен ${{C2.delta}}$. Вычтем его из непокрытых элементов и прибавим к покрытым дважды: оценка вырастает на столько же, до ${{C2.opt}}$, а нули теперь содержат назначение ${{C2.perm}}$ (заказ каждого курьера)."
+      }
+     },
+     {
+      "text": {
+       "en": "Its cost is ${{C2.opt}}$, equal to the bound, so it is optimal. The amounts subtracted from the rows and the columns are the potentials $u_i$ and $v_j$ of the dual.",
+       "ru": "Его стоимость ${{C2.opt}}$ равна оценке, поэтому оно оптимально. Величины, вычтенные из строк и столбцов, — это потенциалы $u_i$ и $v_j$ двойственной задачи."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "Bound ${{C2.bound}}$, optimum ${{C2.opt}}$ with the requests ${{C2.perm}}$.",
+     "ru": "Оценка ${{C2.bound}}$, оптимум ${{C2.opt}}$ с заказами ${{C2.perm}}$."
+    },
+    "erratumAnswer": {
+     "en": "With ${{C2.err.c}}$ in that cell the bound is ${{C2.e.bound}}$ and the optimum ${{C2.e.opt}}$.",
+     "ru": "Если в этой клетке ${{C2.err.c}}$, оценка равна ${{C2.e.bound}}$, а оптимум ${{C2.e.opt}}$."
+    },
+    "review": {
+     "en": "Each step keeps a feasible dual solution and adds zero cells; the method stops when the zeros hold a perfect matching, which is complementary slackness.",
+     "ru": "Каждый шаг сохраняет допустимое двойственное решение и добавляет нулевые клетки; метод останавливается, когда нули содержат совершенное паросочетание, а это и есть дополняющая нежёсткость."
+    },
+    "mistakes": []
+   },
+   "C3": {
+    "hints": [
+     {
+      "en": "Add a dummy zone that takes the surplus at zero cost.",
+      "ru": "Добавьте фиктивный район, который забирает излишек по нулевой цене."
+     }
+    ],
+    "steps": [
+     {
+      "text": {
+       "en": "Supply exceeds demand by ${{C3.surplus}}$. A dummy zone with demand ${{C3.surplus}}$ and zero costs turns $\\sum_jx_{ij}\\le s_i$ into equations; its column is the stock left at each depot.",
+       "ru": "Запасы превышают спрос на ${{C3.surplus}}$. Фиктивный район со спросом ${{C3.surplus}}$ и нулевыми стоимостями превращает $\\sum_jx_{ij}\\le s_i$ в равенства; его столбец — остаток на каждом складе."
+      }
+     },
+     {
+      "text": {
+       "en": "The second depot is cheap for the last two zones and ships there; the first depot serves the first zone and the rest of the second. The plan is ${{C3.plan}}$ with ${{C3.left}}$ left at the depots, at cost ${{C3.opt}}$.",
+       "ru": "Второй склад дёшев для двух последних районов и везёт туда; первый склад обслуживает первый район и остаток второго. План ${{C3.plan}}$, на складах остаётся ${{C3.left}}$, стоимость ${{C3.opt}}$."
+      }
+     },
+     {
+      "text": {
+       "en": "Potentials with $u_1=0$ on the used cells, the dummy column included: $u={{C3.u}}$, $v={{C3.v}}$. Every empty cell has a positive reduced cost, the smallest being ${{C3.minRed}}$, so the plan is optimal and unique.",
+       "ru": "Потенциалы при $u_1=0$ по занятым клеткам, включая фиктивный столбец: $u={{C3.u}}$, $v={{C3.v}}$. У всех пустых клеток оценки положительны, наименьшая равна ${{C3.minRed}}$, поэтому план оптимален и единствен."
+      }
+     }
+    ],
+    "answerText": {
+     "en": "Cost ${{C3.opt}}$; ${{C3.x12}}$ units go from the first depot to the second zone.",
+     "ru": "Стоимость ${{C3.opt}}$; с первого склада во второй район идут ${{C3.x12}}$ единицы."
+    },
+    "erratumAnswer": {
+     "en": "With that cost equal to ${{C3.err.c}}$ the optimum is ${{C3.e.opt}}$, and ${{C3.e.x12}}$ units go from the first depot to the second zone.",
+     "ru": "Если эта стоимость равна ${{C3.err.c}}$, оптимум равен ${{C3.e.opt}}$, а с первого склада во второй район идут ${{C3.e.x12}}$ единицы."
+    },
+    "review": {
+     "en": "An unbalanced problem needs a dummy node: a zone with zero costs when leftovers are free, or with a holding cost when they are not. When demand exceeds supply, a dummy depot is added instead, and its cost is the penalty for unmet demand.",
+     "ru": "Несбалансированной задаче нужен фиктивный узел: район с нулевыми стоимостями, если остатки хранятся бесплатно, или со стоимостью хранения, если нет. Когда спрос больше запасов, добавляют фиктивный склад, и его стоимость — штраф за невыполненный спрос."
+    },
+    "mistakes": []
+   }
+  },
+  "handout": {
+   "intro": {
+    "en": "This handout follows seminar 12. It goes through the graph problems of the last lecture: shortest paths with and without negative arcs, minimum spanning trees, maximum flows with their cuts, matchings, and transportation and assignment as cheapest flows. Every problem of the seminar is here with its full solution.",
+    "ru": "Этот конспект сопровождает семинар 12. В нём разобраны задачи на графах из последней лекции: кратчайшие пути с отрицательными дугами и без них, минимальные остовные деревья, максимальные потоки с разрезами, паросочетания, а также транспортная задача и назначения как самые дешёвые потоки. Все задачи семинара приведены здесь с полными решениями."
+   },
+   "convention": {
+    "en": "A graph $G=(V,E)$; an arc $(u,v)$ has a length $w_{uv}$, a capacity $u_{uv}$ or a unit cost $c_{uv}$. Labels $d(v)$ are tentative distances and $p(v)$ predecessors. A flow is $f$, a cut is a set $S\\ni s$ with $t\\notin S$. In transportation, $s_i$ are supplies, $d_j$ demands, $x_{ij}$ shipments, $u_i$, $v_j$ potentials.",
+    "ru": "Граф $G=(V,E)$; у дуги $(u,v)$ есть длина $w_{uv}$, пропускная способность $u_{uv}$ или стоимость единицы $c_{uv}$. Метки $d(v)$ — текущие расстояния, $p(v)$ — предшественники. Поток — $f$, разрез — множество $S\\ni s$ с $t\\notin S$. В транспортной задаче $s_i$ — запасы, $d_j$ — потребности, $x_{ij}$ — перевозки, $u_i$, $v_j$ — потенциалы."
+   },
+   "sections": [
+    {
+     "id": "paths",
+     "title": {
+      "en": "Shortest paths",
+      "ru": "Кратчайшие пути"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "All shortest-path methods keep labels $d(v)$, upper bounds on the distance from $s$, and lower them by relaxing arcs. They differ only in the order of relaxations.",
+        "ru": "Все методы кратчайших путей хранят метки $d(v)$ — верхние оценки расстояния от $s$ — и уменьшают их, релаксируя дуги. Отличаются они только порядком релаксаций."
+       }
+      },
+      {
+       "type": "definition",
+       "title": {
+        "en": "Relaxation",
+        "ru": "Релаксация"
+       },
+       "text": {
+        "en": "For an arc $(u,v)$: if $d(u)+w_{uv}< d(v)$, set $d(v)\\leftarrow d(u)+w_{uv}$ and $p(v)\\leftarrow u$. Every finite label is the length of some path from $s$, so $d(v)\\ge\\operatorname{dist}(s,v)$ at all times.",
+        "ru": "Для дуги $(u,v)$: если $d(u)+w_{uv}< d(v)$, положить $d(v)\\leftarrow d(u)+w_{uv}$ и $p(v)\\leftarrow u$. Каждая конечная метка — длина какого-то пути из $s$, поэтому всегда $d(v)\\ge\\operatorname{dist}(s,v)$."
+       }
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Dijkstra",
+        "ru": "Дейкстра"
+       },
+       "text": {
+        "en": "If all lengths are nonnegative, then when Dijkstra settles $u$ (the unsettled vertex of smallest label), $d(u)=\\operatorname{dist}(s,u)$. With a binary heap it runs in $O((|V|+|E|)\\log|V|)$.",
+        "ru": "Если все длины неотрицательны, то в момент, когда Дейкстра фиксирует $u$ (нефиксированную вершину с наименьшей меткой), $d(u)=\\operatorname{dist}(s,u)$. С двоичной кучей он работает за $O((|V|+|E|)\\log|V|)$."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "Let $u$ be the first vertex settled with $d(u)>\\operatorname{dist}(s,u)$ and take a shortest path to $u$. Its first unsettled vertex $x$ follows a settled $y$ with a correct label, so relaxing $(y,x)$ gave $d(x)=\\operatorname{dist}(s,x)\\le\\operatorname{dist}(s,u)< d(u)$, using $w\\ge0$ on the rest of the path. Then $x$, not $u$, has the smallest label: a contradiction.",
+        "ru": "Пусть $u$ — первая вершина, зафиксированная с $d(u)>\\operatorname{dist}(s,u)$; возьмём кратчайший путь в $u$. Его первая нефиксированная вершина $x$ идёт за зафиксированной $y$ с верной меткой, поэтому релаксация $(y,x)$ дала $d(x)=\\operatorname{dist}(s,x)\\le\\operatorname{dist}(s,u)< d(u)$, где использовано $w\\ge0$ на остатке пути. Тогда наименьшая метка у $x$, а не у $u$: противоречие."
+       }
+      },
+      {
+       "type": "figure",
+       "src": "fig_a1",
+       "caption": {
+        "en": "Labels after Dijkstra on the graph of A1, tree arcs in red.",
+        "ru": "Метки после алгоритма Дейкстры на графе A1, дуги дерева красные."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "A1"
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Bellman–Ford",
+        "ru": "Беллман–Форд"
+       },
+       "text": {
+        "en": "Relax every arc $|V|-1$ times. If no negative cycle is reachable from $s$, the labels are then the distances; if one more pass still lowers a label, a negative cycle is reachable. The time is $O(|V||E|)$.",
+        "ru": "Релаксируйте все дуги $|V|-1$ раз. Если из $s$ не достижим отрицательный цикл, метки после этого равны расстояниям; если ещё один проход уменьшает какую-то метку, отрицательный цикл достижим. Время $O(|V||E|)$."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "After pass $k$, $d(v)$ is at most the length of any walk from $s$ to $v$ with at most $k$ arcs, by induction on the last arc. Without negative cycles a shortest walk can be taken simple, with at most $|V|-1$ arcs, and labels never go below true lengths.",
+        "ru": "После прохода $k$ метка $d(v)$ не больше длины любого маршрута из $s$ в $v$ не более чем из $k$ дуг — индукция по последней дуге. Без отрицательных циклов кратчайший маршрут можно взять простым, не более чем из $|V|-1$ дуг, а метки никогда не опускаются ниже настоящих длин."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "A2"
+      },
+      {
+       "type": "trap",
+       "text": {
+        "en": "Adding a constant to all lengths to make them nonnegative changes the answer: a path with more arcs pays the constant more often. Shifting by node potentials, $w_{uv}+\\pi(u)-\\pi(v)$, is the correct way, and it is what Johnson's algorithm and min-cost flow do.",
+        "ru": "Прибавлять ко всем длинам константу, чтобы сделать их неотрицательными, нельзя: путь с большим числом дуг платит её чаще. Правильный сдвиг — потенциалами вершин, $w_{uv}+\\pi(u)-\\pi(v)$; так делают алгоритм Джонсона и поток минимальной стоимости."
+       }
+      }
+     ]
+    },
+    {
+     "id": "mst",
+     "title": {
+      "en": "Minimum spanning trees",
+      "ru": "Минимальные остовные деревья"
+     },
+     "blocks": [
+      {
+       "type": "definition",
+       "title": {
+        "en": "Spanning tree",
+        "ru": "Остовное дерево"
+       },
+       "text": {
+        "en": "For a connected undirected graph with edge weights, a spanning tree connects all vertices with $|V|-1$ edges and no cycle; a minimum one has the least total weight. A shortest-path tree from one vertex is usually not one.",
+        "ru": "Для связного неориентированного графа с весами рёбер остовное дерево связывает все вершины $|V|-1$ рёбрами без циклов; минимальное — то, у которого сумма весов наименьшая. Дерево кратчайших путей из одной вершины обычно таким не является."
+       }
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Cut and cycle properties",
+        "ru": "Свойства разреза и цикла"
+       },
+       "text": {
+        "en": "A lightest edge across any cut belongs to some minimum spanning tree. An edge outside a minimum spanning tree $T$ belongs to some minimum spanning tree exactly when its weight is at most the largest weight on the path in $T$ between its ends.",
+        "ru": "Самое лёгкое ребро через любой разрез входит в какое-нибудь минимальное остовное дерево. Ребро вне минимального остовного дерева $T$ входит в какое-нибудь минимальное остовное дерево ровно тогда, когда его вес не больше наибольшего веса на пути в $T$ между его концами."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "Adding an edge $e$ to a tree closes one cycle; removing any other edge $f$ of that cycle gives a tree of weight $w(T)+w_e-w_f$. For the cut property take $f$ on the cycle across the cut, so $w_e\\le w_f$; for the cycle property take $f$ of largest weight on the tree path.",
+        "ru": "Добавление ребра $e$ к дереву замыкает один цикл; удаление любого другого ребра $f$ этого цикла даёт дерево веса $w(T)+w_e-w_f$. Для свойства разреза возьмите $f$ на цикле, пересекающее разрез, тогда $w_e\\le w_f$; для свойства цикла — $f$ наибольшего веса на пути по дереву."
+       }
+      },
+      {
+       "type": "list",
+       "items": [
+        {
+         "en": "Kruskal: sort the edges and add each one that joins two components; a disjoint-set structure gives $O(|E|\\log|E|)$.",
+         "ru": "Краскал: отсортируйте рёбра и добавляйте каждое, соединяющее две компоненты; система непересекающихся множеств даёт $O(|E|\\log|E|)$."
+        },
+        {
+         "en": "Prim: grow one tree from any vertex, each time by its lightest edge to the outside; a heap gives $O(|E|\\log|V|)$.",
+         "ru": "Прим: растите одно дерево из любой вершины, каждый раз добавляя его самое лёгкое ребро наружу; куча даёт $O(|E|\\log|V|)$."
+        }
+       ]
+      },
+      {
+       "type": "problem",
+       "id": "A3"
+      }
+     ]
+    },
+    {
+     "id": "flows",
+     "title": {
+      "en": "Flows and cuts",
+      "ru": "Потоки и разрезы"
+     },
+     "blocks": [
+      {
+       "type": "definition",
+       "title": {
+        "en": "Flow, residual graph, cut",
+        "ru": "Поток, остаточный граф, разрез"
+       },
+       "text": {
+        "en": "A flow has $0\\le f_{ij}\\le u_{ij}$ and conservation at every vertex except $s$ and $t$; its value is the net flow out of $s$. The residual graph has $u_{ij}-f_{ij}$ on $(i,j)$ and $f_{ij}$ on $(j,i)$. A cut is $S\\ni s$ with $t\\notin S$; its capacity is $u(S,\\bar S)=\\sum_{i\\in S,\\,j\\notin S}u_{ij}$.",
+        "ru": "Поток удовлетворяет $0\\le f_{ij}\\le u_{ij}$ и закону сохранения в каждой вершине, отличной от $s$ и $t$; его величина — чистый поток из $s$. В остаточном графе на $(i,j)$ остаётся $u_{ij}-f_{ij}$, а на $(j,i)$ — $f_{ij}$. Разрез — множество $S\\ni s$ с $t\\notin S$; его ёмкость $u(S,\\bar S)=\\sum_{i\\in S,\\,j\\notin S}u_{ij}$."
+       }
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Max-flow min-cut",
+        "ru": "О потоке и разрезе"
+       },
+       "text": {
+        "en": "The largest flow value equals the smallest cut capacity. Once the residual graph has no path from $s$ to $t$, the set $S$ of vertices reachable from $s$ in the residual graph is a minimum cut.",
+        "ru": "Наибольшая величина потока равна наименьшей ёмкости разреза. Когда в остаточном графе нет пути из $s$ в $t$, множество $S$ вершин, достижимых из $s$ в остаточном графе, — минимальный разрез."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "Summing conservation over $S$ gives $\\operatorname{val}(f)=f(S,\\bar S)-f(\\bar S,S)\\le u(S,\\bar S)$ for every cut. For the reachable set every arc leaving $S$ is saturated and every arc entering $S$ is empty, otherwise the residual graph would reach further; so equality holds.",
+        "ru": "Суммирование сохранения по $S$ даёт $\\operatorname{val}(f)=f(S,\\bar S)-f(\\bar S,S)\\le u(S,\\bar S)$ для любого разреза. Для достижимого множества каждая выходящая из $S$ дуга насыщена, а каждая входящая пуста, иначе остаточный граф вёл бы дальше; поэтому выполнено равенство."
+       }
+      },
+      {
+       "type": "figure",
+       "src": "fig_b1",
+       "caption": {
+        "en": "B1: flow on each arc and the cut that certifies it.",
+        "ru": "B1: поток на каждой дуге и разрез, который его подтверждает."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "B1"
+      },
+      {
+       "type": "p",
+       "text": {
+        "en": "Ford–Fulkerson augments along any residual path; with integer capacities each step adds at least one, so it ends with an integral maximum flow. Edmonds–Karp takes shortest paths by breadth-first search and needs $O(|V||E|)$ augmentations whatever the capacities.",
+        "ru": "Форд–Фалкерсон увеличивает поток по любому остаточному пути; при целых ёмкостях каждый шаг добавляет хотя бы единицу, поэтому он заканчивается целым максимальным потоком. Эдмондс–Карп берёт кратчайшие пути поиском в ширину, и ему нужно $O(|V||E|)$ увеличений при любых ёмкостях."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "B2"
+      },
+      {
+       "type": "figure",
+       "src": "fig_d3",
+       "caption": {
+        "en": "The unlucky order of paths needs $2M$ augmentations, breadth-first search needs two.",
+        "ru": "Неудачному порядку путей нужно $2M$ увеличений, поиску в ширину — два."
+       }
+      }
+     ]
+    },
+    {
+     "id": "matching",
+     "title": {
+      "en": "Matchings as flows",
+      "ru": "Паросочетания как потоки"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "A bipartite graph with sides $L$ and $R$ becomes a network: $s\\to\\ell$ for $\\ell\\in L$, $\\ell\\to r$ for each edge, $r\\to t$ for $r\\in R$, all capacities one. Integral flows are matchings.",
+        "ru": "Двудольный граф с долями $L$ и $R$ превращается в сеть: $s\\to\\ell$ для $\\ell\\in L$, $\\ell\\to r$ для каждого ребра, $r\\to t$ для $r\\in R$, все ёмкости равны единице. Целые потоки — это паросочетания."
+       }
+      },
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Hall",
+        "ru": "Холл"
+       },
+       "text": {
+        "en": "There is a matching that covers all of $L$ if and only if every $A\\subseteq L$ has at least $|A|$ neighbours. More generally, the largest matching has size $|L|-\\max_A\\bigl(|A|-|N(A)|\\bigr)$.",
+        "ru": "Паросочетание, покрывающее всю долю $L$, существует тогда и только тогда, когда у каждого $A\\subseteq L$ не меньше $|A|$ соседей. В общем виде размер наибольшего паросочетания равен $|L|-\\max_A\\bigl(|A|-|N(A)|\\bigr)$."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "A cut with $A\\subseteq L$ and $N(A)$ on the source side and nothing else of $L\\cup R$ has capacity $|L\\setminus A|+|N(A)|$; a minimum cut can always be brought to this form, and max-flow min-cut gives the formula.",
+        "ru": "Разрез, у которого на стороне истока $A\\subseteq L$ и $N(A)$ и больше ничего из $L\\cup R$, имеет ёмкость $|L\\setminus A|+|N(A)|$; минимальный разрез всегда можно привести к такому виду, и теорема о потоке и разрезе даёт формулу."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "B3"
+      }
+     ]
+    },
+    {
+     "id": "transport",
+     "title": {
+      "en": "Transportation and min-cost flow",
+      "ru": "Транспортная задача и поток минимальной стоимости"
+     },
+     "blocks": [
+      {
+       "type": "definition",
+       "title": {
+        "en": "Transportation problem",
+        "ru": "Транспортная задача"
+       },
+       "text": {
+        "en": "$\\min\\sum_{ij}c_{ij}x_{ij}$ subject to $\\sum_jx_{ij}=s_i$, $\\sum_ix_{ij}=d_j$, $x\\ge0$, with $\\sum_is_i=\\sum_jd_j$. It is a min-cost flow on the bipartite graph of depots and zones; its dual is $\\max\\sum_is_iu_i+\\sum_jd_jv_j$ subject to $u_i+v_j\\le c_{ij}$.",
+        "ru": "$\\min\\sum_{ij}c_{ij}x_{ij}$ при $\\sum_jx_{ij}=s_i$, $\\sum_ix_{ij}=d_j$, $x\\ge0$, где $\\sum_is_i=\\sum_jd_j$. Это поток минимальной стоимости на двудольном графе складов и районов; двойственная задача: $\\max\\sum_is_iu_i+\\sum_jd_jv_j$ при $u_i+v_j\\le c_{ij}$."
+       }
+      },
+      {
+       "type": "list",
+       "items": [
+        {
+         "en": "A basic plan has $m+n-1$ basic cells, some of them possibly at zero, and they form a spanning tree of the bipartite graph. The north-west corner rule gives one.",
+         "ru": "У базисного плана $m+n-1$ базисных клеток, некоторые из них могут быть нулевыми, и они образуют остовное дерево двудольного графа. Правило северо-западного угла даёт такой план."
+        },
+        {
+         "en": "Potentials: $u_i+v_j=c_{ij}$ on the used cells, one of them fixed at zero. Reduced costs $c_{ij}-u_i-v_j$ of the empty cells.",
+         "ru": "Потенциалы: $u_i+v_j=c_{ij}$ на занятых клетках, один из них равен нулю. Оценки пустых клеток $c_{ij}-u_i-v_j$."
+        },
+        {
+         "en": "All reduced costs nonnegative: optimal, by complementary slackness. Otherwise send $\\theta$ around the cycle that the negative cell closes with the tree.",
+         "ru": "Все оценки неотрицательны — план оптимален по дополняющей нежёсткости. Иначе пустите $\\theta$ по циклу, который отрицательная клетка замыкает с деревом."
+        }
+       ]
+      },
+      {
+       "type": "figure",
+       "src": "fig_c1",
+       "caption": {
+        "en": "C1: the cheapest plan, depots on the left, zones on the right.",
+        "ru": "C1: самый дешёвый план, склады слева, районы справа."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "C1"
+      },
+      {
+       "type": "p",
+       "text": {
+        "en": "When supply and demand differ, a dummy node takes the difference: a zone with zero costs when leftovers are free, a depot with penalty costs when demand may go unmet.",
+        "ru": "Когда запасы и спрос не совпадают, разницу забирает фиктивный узел: район с нулевыми стоимостями, если остатки хранятся бесплатно, или склад со штрафами, если спрос может остаться невыполненным."
+       }
+      },
+      {
+       "type": "problem",
+       "id": "C3"
+      }
+     ]
+    },
+    {
+     "id": "assignment",
+     "title": {
+      "en": "Assignment and the Hungarian method",
+      "ru": "Назначения и венгерский метод"
+     },
+     "blocks": [
+      {
+       "type": "p",
+       "text": {
+        "en": "The assignment problem is the transportation problem with every $s_i=d_j=1$. Its dual is $\\max\\sum_ia_i+\\sum_jb_j$ subject to $a_i+b_j\\le C_{ij}$, and an optimal assignment uses only tight cells, $C_{ij}=a_i+b_j$.",
+        "ru": "Задача о назначениях — это транспортная задача с $s_i=d_j=1$ для всех $i$ и $j$. Двойственная: $\\max\\sum_ia_i+\\sum_jb_j$ при $a_i+b_j\\le C_{ij}$, и оптимальное назначение использует только жёсткие клетки, $C_{ij}=a_i+b_j$."
+       }
+      },
+      {
+       "type": "list",
+       "items": [
+        {
+         "en": "Subtract each row minimum, then each column minimum. The total subtracted is a lower bound, and the matrix stays nonnegative.",
+         "ru": "Вычтите минимум каждой строки, затем каждого столбца. Всё вычтенное — нижняя оценка, а матрица остаётся неотрицательной."
+        },
+        {
+         "en": "Cover all zeros with the fewest lines. If there are $n$ lines, the zero cells contain a perfect matching, which is optimal.",
+         "ru": "Покройте все нули наименьшим числом линий. Если линий $n$, нули содержат совершенное паросочетание, и оно оптимально."
+        },
+        {
+         "en": "Otherwise subtract the smallest uncovered entry from all uncovered entries and add it to the doubly covered ones; the bound grows and new zeros appear.",
+         "ru": "Иначе вычтите наименьший непокрытый элемент из всех непокрытых и прибавьте его к покрытым дважды; оценка растёт, и появляются новые нули."
+        }
+       ]
+      },
+      {
+       "type": "problem",
+       "id": "C2"
+      }
+     ]
+    },
+    {
+     "id": "tu",
+     "title": {
+      "en": "Why network LPs have integer optima",
+      "ru": "Почему у сетевых задач ЛП целые оптимумы"
+     },
+     "blocks": [
+      {
+       "type": "theorem",
+       "title": {
+        "en": "Network integrality",
+        "ru": "Целочисленность сетевых задач"
+       },
+       "text": {
+        "en": "The node–arc incidence matrix of a directed graph is totally unimodular. Hence a feasible bounded min-cost flow problem with integer supplies, demands and capacities has an integer optimal vertex.",
+        "ru": "Матрица инцидентности вершин и дуг ориентированного графа вполне унимодулярна. Поэтому допустимая ограниченная задача о потоке минимальной стоимости с целыми запасами, потребностями и ёмкостями имеет целую оптимальную вершину."
+       }
+      },
+      {
+       "type": "proof",
+       "text": {
+        "en": "Each column has one $+1$ and one $-1$. A square submatrix has a column with at most one nonzero, and expansion along it reduces the size, or every column has both, and then the rows sum to zero and the determinant is zero. A vertex solves $Bx_B=r$ with $\\det B=\\pm1$, and Cramer's rule gives integers.",
+        "ru": "В каждом столбце одна $+1$ и одна $-1$. У квадратной подматрицы либо есть столбец не более чем с одним ненулём, и разложение по нему уменьшает размер, либо в каждом столбце есть оба, и тогда сумма строк равна нулю и определитель нулевой. Вершина решает $Bx_B=r$ с $\\det B=\\pm1$, и правило Крамера даёт целые числа."
+       }
+      },
+      {
+       "type": "trap",
+       "text": {
+        "en": "The theorem is about the matrix. A budget row across routes, a fixed charge or a second commodity breaks it; an interior-point solver may also return a fractional point on an optimal face even when an integer vertex exists.",
+        "ru": "Теорема — о матрице. Строка бюджета на несколько маршрутов, фиксированный платёж или второй товар её ломают; кроме того, метод внутренней точки может вернуть дробную точку на оптимальной грани, даже когда целая вершина существует."
+       }
+      },
+      {
+       "type": "selfcheck",
+       "question": {
+        "en": "Is the integrality theorem a reason to drop the integer constraints from every assignment model?",
+        "ru": "Повод ли теорема о целочисленности убирать требование целочисленности из любой модели назначений?"
+       },
+       "answer": {
+        "en": "Only from a pure one. With an extra constraint, such as a limit on the total time of two couriers, the matrix is no longer an incidence matrix and the relaxation may be fractional.",
+        "ru": "Только из чистой. С дополнительным ограничением, например на общее время двух курьеров, матрица уже не матрица инцидентности, и релаксация может быть дробной."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "cheatsheet": {
+   "sections": [
+    {
+     "id": "paths",
+     "title": {
+      "en": "Shortest paths",
+      "ru": "Кратчайшие пути"
+     },
+     "items": [
+      {
+       "en": "Relax $(u,v)$: $d(v)\\leftarrow\\min\\{d(v),d(u)+w_{uv}\\}$, $p(v)\\leftarrow u$.",
+       "ru": "Релаксация $(u,v)$: $d(v)\\leftarrow\\min\\{d(v),d(u)+w_{uv}\\}$, $p(v)\\leftarrow u$."
+      },
+      {
+       "en": "Dijkstra: $w\\ge0$; settle the smallest label; $O((|V|+|E|)\\log|V|)$.",
+       "ru": "Дейкстра: $w\\ge0$; фиксировать наименьшую метку; $O((|V|+|E|)\\log|V|)$."
+      },
+      {
+       "en": "Bellman–Ford: $|V|-1$ passes over all arcs, one more for a negative cycle; $O(|V||E|)$.",
+       "ru": "Беллман–Форд: $|V|-1$ проходов по всем дугам, ещё один — на отрицательный цикл; $O(|V||E|)$."
+      },
+      {
+       "en": "Certificate: $d(v)\\le d(u)+w_{uv}$ on all arcs, equality on the tree.",
+       "ru": "Сертификат: $d(v)\\le d(u)+w_{uv}$ на всех дугах, равенство на дереве."
+      }
+     ]
+    },
+    {
+     "id": "mst",
+     "title": {
+      "en": "Spanning trees",
+      "ru": "Остовные деревья"
+     },
+     "items": [
+      {
+       "en": "Cut property: the lightest edge across a cut is safe.",
+       "ru": "Свойство разреза: самое лёгкое ребро через разрез безопасно."
+      },
+      {
+       "en": "Cycle property: $e\\notin T$ can enter iff $w_e\\le$ the largest weight on its tree path.",
+       "ru": "Свойство цикла: $e\\notin T$ может войти, если $w_e\\le$ наибольшего веса на пути по дереву."
+      },
+      {
+       "en": "Kruskal: sorted edges and disjoint sets. Prim: one tree and a heap.",
+       "ru": "Краскал: сортировка рёбер и непересекающиеся множества. Прим: одно дерево и куча."
+      }
+     ]
+    },
+    {
+     "id": "flows",
+     "title": {
+      "en": "Flows and cuts",
+      "ru": "Потоки и разрезы"
+     },
+     "items": [
+      {
+       "en": "Residual: $u_{ij}-f_{ij}$ forward, $f_{ij}$ backward; augment by the bottleneck.",
+       "ru": "Остаточный граф: $u_{ij}-f_{ij}$ вперёд, $f_{ij}$ назад; увеличивать на узкое место."
+      },
+      {
+       "en": "$\\operatorname{val}(f)\\le u(S,\\bar S)$ for every cut; equality at the optimum.",
+       "ru": "$\\operatorname{val}(f)\\le u(S,\\bar S)$ для любого разреза; равенство в оптимуме."
+      },
+      {
+       "en": "Min cut: vertices reachable from $s$ in the final residual graph.",
+       "ru": "Минимальный разрез: вершины, достижимые из $s$ в последнем остаточном графе."
+      },
+      {
+       "en": "Edmonds–Karp: breadth-first paths, $O(|V||E|^2)$. Integer capacities $\\Rightarrow$ integer flow.",
+       "ru": "Эдмондс–Карп: пути поиском в ширину, $O(|V||E|^2)$. Целые ёмкости $\\Rightarrow$ целый поток."
+      },
+      {
+       "en": "Bipartite matching: unit capacities; Hall: $|N(A)|\\ge|A|$ for all $A$.",
+       "ru": "Двудольное паросочетание: единичные ёмкости; Холл: $|N(A)|\\ge|A|$ для всех $A$."
+      }
+     ]
+    },
+    {
+     "id": "transport",
+     "title": {
+      "en": "Transportation",
+      "ru": "Транспортная задача"
+     },
+     "items": [
+      {
+       "en": "$\\sum_jx_{ij}=s_i$, $\\sum_ix_{ij}=d_j$, $x\\ge0$; dual $u_i+v_j\\le c_{ij}$.",
+       "ru": "$\\sum_jx_{ij}=s_i$, $\\sum_ix_{ij}=d_j$, $x\\ge0$; двойственная $u_i+v_j\\le c_{ij}$."
+      },
+      {
+       "en": "Basic plan: $m+n-1$ cells forming a tree, zeros allowed; north-west corner to start.",
+       "ru": "Базисный план: $m+n-1$ клеток, образующих дерево, нули допустимы; начало — северо-западный угол."
+      },
+      {
+       "en": "Reduced cost $c_{ij}-u_i-v_j\\ge0$ everywhere $\\Rightarrow$ optimal; else a cycle step.",
+       "ru": "Оценки $c_{ij}-u_i-v_j\\ge0$ всюду $\\Rightarrow$ оптимум; иначе шаг по циклу."
+      },
+      {
+       "en": "Unbalanced: a dummy zone (leftovers) or a dummy depot (shortage).",
+       "ru": "Несбалансированная: фиктивный район (остатки) или фиктивный склад (нехватка)."
+      }
+     ]
+    },
+    {
+     "id": "assign",
+     "title": {
+      "en": "Assignment",
+      "ru": "Назначения"
+     },
+     "items": [
+      {
+       "en": "Hungarian: row minima, column minima, fewest lines, adjust by the smallest uncovered.",
+       "ru": "Венгерский метод: минимумы строк, столбцов, наименьшее число линий, коррекция на наименьший непокрытый."
+      },
+      {
+       "en": "Subtracted amounts $=$ dual; optimal when zeros hold a perfect matching.",
+       "ru": "Вычтенные величины $=$ двойственное решение; оптимум, когда нули дают совершенное паросочетание."
+      }
+     ]
+    },
+    {
+     "id": "tu",
+     "title": {
+      "en": "Integrality",
+      "ru": "Целочисленность"
+     },
+     "items": [
+      {
+       "en": "Incidence matrix of a digraph is TU $\\Rightarrow$ integer vertices for integer data.",
+       "ru": "Матрица инцидентности орграфа ВУ $\\Rightarrow$ целые вершины при целых данных."
+      },
+      {
+       "en": "Broken by side rows, fixed charges, several commodities, fractional data.",
+       "ru": "Ломается дополнительными строками, фиксированными платежами, несколькими товарами, дробными данными."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
